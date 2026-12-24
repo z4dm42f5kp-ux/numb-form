@@ -20,7 +20,18 @@ import pathlib
 import re
 import sys
 import tempfile
+import types
 import urllib.request
+
+# stanza 1.15 imports orjson at load time, only to read lemma dictionaries
+# (Argos uses the tokenizer alone). Every orjson release has unpatched
+# memory-safety advisories, so orjson is left out of requirements.txt and
+# the standard json module stands in for it.
+if "orjson" not in sys.modules:
+    sys.modules["orjson"] = types.SimpleNamespace(
+        dumps=lambda obj: json.dumps(obj, separators=(",", ":")).encode(),
+        loads=json.loads,
+    )
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HERE = pathlib.Path(__file__).resolve().parent
