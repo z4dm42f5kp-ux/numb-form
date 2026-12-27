@@ -47,6 +47,13 @@ Releases up to v1.2.1 are described on the
 To be asked no language question, run
 `numb-form config set language en` (or `es`, `de`) once.
 
+## v1.7.10
+
+* Security: the translation tooling installs filelock 4.7.0 (47
+  advisories) and no longer installs orjson, which has unpatched
+  advisories; the documentation translator stands in for it with the
+  json module.
+
 ## v1.7.9
 
 * OpenSSF Scorecard runs every day instead of every week.
