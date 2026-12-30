@@ -10,3 +10,6 @@ ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt \
 WORKDIR /data
 USER 65532:65532
 ENTRYPOINT ["/numb-form"]
+# The GitHub Packages page shows this description above its docker pull box.
+LABEL org.opencontainers.image.source="https://github.com/z4dm42f5kp-ux/numb-form" \
+      org.opencontainers.image.description="Install without Docker, with curl and a checksum: https://github.com/z4dm42f5kp-ux/numb-form/blob/main/docs/install.md . In a container: docker pull ghcr.io/z4dm42f5kp-ux/numb-form:latest, see docs/containers.md ."
