@@ -75,6 +75,9 @@ The programs that use a key are named in brackets: **form** (numb-form), **commi
 `person =` [form]
 : Nombre de la persona que procesa el formulario; medios vacíos piden una vez por ejecución.
 
+`language =`
+: Idioma de las preguntas y mensajes de numb-form: `en` (Español), `es` (Español) o `de` (Alemania). Empty significa preguntar al inicio de cada carrera, con el lenguaje del sistema (`LC_ALL`, `LC_MESSAGES`, `LANG`, `LANGUAGE`) como el predeterminado. El texto escrito en los formularios es inglés en cada idioma.
+
 `date_format = DD/MM/YYYY` [form]
 : Fecha de evaluación; fichas `DD`, `MM`, `YYYY`, `YY`. numb-date siempre escribe `DD-MM-YYYY`.
 

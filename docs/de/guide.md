@@ -4,6 +4,30 @@
 
 Dieser Leitfaden richtet sich an alle, die die Risikobeurteilungsformulare auf **Windows** ausfüllen (10, 11). Sie benötigen keine technischen Kenntnisse. Sie kopieren, fügen nur ein und drücken Enter. Auf **macOS, Linux oder BSD** installieren Sie mit [install.md](install.md); die Fragen und Antworten sind die gleichen, und Befehle, die mit `;` verbunden sind, werden dort mit `&&` verbunden.
 
+## Synopsis
+
+Nachdem Sie diesen Leitfaden gelesen haben, werden Sie wissen:
+
+* So installieren Sie numb-form und überprüfen Sie, ob die Installation funktioniert hat.
+* Wie Sie Ihren Namen und die Sprache der Fragen speichern.
+* Wie man numb-form im richtigen Ordner startet und wie man erkennt, dass es der richtige Ordner ist.
+* Was jede Frage bedeutet und was zu beantworten ist.
+* Wie man ein fertiges Formular überprüft.
+* Was tun, wenn eine Nachricht erscheint, die Sie nicht erwarten.
+
+Bevor Sie diesen Leitfaden lesen, sollten Sie wissen:
+
+* Wo sich der Arbeitsordner Ihres Teams (GWG) befindet.
+* So öffnen Sie einen Ordner in File Explorer.
+
+Wenn Sie noch nie einen Befehl in ein Fenster eingefügt haben, lesen Sie zuerst [Terminals und Shells](shells.md).
+
+Der gesamte Vorgang, von der Installation bis zur Überprüfung eines Formulars:
+
+![ Die gesamte Prozedur: installieren, speichern Sie Ihren Namen und Ihre Sprache, öffnen Sie den GWG-Ordner, starten Sie numb-form, beantworten Sie die Fragen, überprüfen Sie die Zusammenfassung und ein Formular und füllen Sie später die Berichtsdaten aus](../diagrams/pipeline.svg)
+
+Blaue Boxen sind das, was Sie tun, grüne Boxen sind das, was Sie sehen müssen, bevor Sie weitermachen, und die rote Box bedeutet Stopp. Die nummerierten Abschnitte unten sagen das gleiche in Worten.
+
 ## Wörter, die in diesem Leitfaden verwendet werden
 
 **Arbeitsordner**
@@ -61,12 +85,15 @@ Unternehmen, die bereits einen Ordner haben, werden übersprungen. Die Excel-Lis
    <!-- /install:windows -->
 
 3. Warten Sie, bis es `OK, open a new PowerShell window` sagt. Schließen Sie das Fenster.
+4. Überprüfen Sie die Installation. Öffnen Sie ein neues Windows PowerShell Fenster, geben Sie `numb-form -version` ein und drücken Sie **Enter**. Es antwortet mit der Version, zum Beispiel `numb-form v1.8.0`.
 
-Sie benötigen keine Administratorrechte. Wenn dort `CHECKSUM MISMATCH` steht, wurde der Download beschädigt oder geändert: Fahren Sie nicht fort und sagen Sie, wer sich um das Tool kümmert.
+Sie benötigen keine Administratorrechte.
+
+**Note:** In einem Firmennetzwerk kann der Download durch einen Proxy oder eine Firewall blockiert werden. Wenn die Zeile mit einer roten Nachricht wie `Unable to connect to the remote server` oder `(407) Proxy Authentication Required` endet, siehe [In einem Firmennetzwerk](install.md#in-a-company-network). Wenn dort `CHECKSUM MISMATCH` steht, wurde der Download beschädigt oder geändert: Fahren Sie nicht fort und sagen Sie, wer sich um das Tool kümmert.
 
 Um numb-form später zu aktualisieren, siehe [Reinstall oder update](#reinstall-or-update).
 
-## 2. Speichern Sie Ihren Namen (einmal)
+## 2. Speichern Sie Ihren Namen und Ihre Sprache (einmal)
 
 Dein Name geht in das Feld *Person Processing the Form*. Öffnen Sie Windows PowerShell erneut und geben Sie mit Ihrem eigenen Namen ein:
 
@@ -76,13 +103,30 @@ numb-form config set person "Erika Mustermann"
 
 Es beantwortet `Saved person = Erika Mustermann`. Wenn Sie diesen Schritt überspringen, fragt numb-form jedes Mal nach Ihrem Namen.
 
+numb-form kann seine Fragen auf Englisch, Spanisch oder Deutsch stellen. Die Formulare sind immer in Englisch verfasst. Um Ihre Sprache zu speichern, geben Sie eine dieser Zeilen ein und drücken Sie **Enter**:
+
+```
+numb-form config set language en
+```
+
+```
+numb-form config set language es
+```
+
+```
+numb-form config set language de
+```
+
+Es beantwortet zum Beispiel `Saved language = de`. Wenn Sie dies überspringen, fragt numb-form jedes Mal zuerst nach der Sprache.
+
 ## 3. Formulare ausfüllen (jedes Mal)
 
 1. Öffnen Sie den Ordner **GWG** in File Explorer, dem Ordner, der `3. Übersichten` enthält.
 2. Klicken Sie einmal in die **addressleiste** oben im Fenster (wo der Ordnerpfad angezeigt wird), geben Sie `powershell` ein und drücken Sie **Enter**. Es öffnet sich ein blaues Fenster, das bereits im GWG-Ordner "in" ist.
-3. Geben Sie `numb-form` ein und drücken Sie **Enter**.
+3. Überprüfen Sie, ob sich das Fenster im rechten Ordner befindet. Die Zeile, die Sie eingeben, endet mit dem Pfad von GWG und `>`, zum Beispiel `PS H:\GWG>`. Wenn ein anderer Ordner angezeigt wird, schließen Sie das Fenster und wiederholen Sie Schritt 2.
+4. Geben Sie `numb-form` ein und drücken Sie **Enter**.
 
-numb-form zeigt zuerst, was es gefunden hat:
+numb-form fragt zuerst nach der Sprache, es sei denn, Sie haben eine in Schritt 2 gespeichert. Dann zeigt es, was es gefunden hat:
 
 ```
 Working folder: H:\GWG
@@ -90,7 +134,9 @@ Spreadsheet:    3. Übersichten\Kundenliste.xlsx (read only)
 Template:       Appendix A - Risk Assesment.docx
 ```
 
-Wenn das richtig ist, geht es durch die Unternehmen eins nach dem anderen.
+Überprüfen Sie alle drei Zeilen. Wenn einer von ihnen falsch ist, drücken Sie **Ctrl+C**, um zu stoppen: Es wurde noch nichts geschrieben. Wenn sie recht haben, geht es durch die Unternehmen eins nach dem anderen.
+
+**Tip:** `numb-form` kann auch aus jedem Ordner mit `numb-form -root "H:\GWG"` gestartet werden.
 
 ## 4. Die Fragen und was zu beantworten ist
 
@@ -98,10 +144,13 @@ Viele Fragen zeigen einen Vorschlag in eckigen Klammern, wie `[GmbH]` oder `[y/N
 
 Jedes Unternehmen beginnt mit einer Zeile wie `[3/11] Foo GmbH  (Customer ID D1001, row 5)`: das dritte von elf Unternehmen, seine Kundennummer und seine Zeile in der Excel-Liste.
 
+![Die Fragen für ein Unternehmen: ein vorhandener Ordner wird übersprungen, ein ähnlicher Ordner wird nachgefragt, dann die Rechtsform, wenn der Name keine hat, die Adresse, die Vertreter und die Überprüfung des schriftlichen Formulars](../diagrams/company.svg)
+
 Die Rechtsform wird dem Firmennamen entnommen, ohne zu fragen. numb-form fragt Sie dann nach der Adresse und den Vertretern; es sucht online nichts nach. Um sie zu finden, geben Sie einem KI-Assistenten [ die AI prompt](ai-prompt.md) und den Namen des Unternehmens und überprüfen Sie die Antwort mit Ihren internen Quellen. *Commercial Registry Number* erhält immer den Satz "Keine kommerzielle Registrierungsnummer wurde online gefunden, konsultieren Sie interne Quellen für weitere Informationen"; um die Nummer stattdessen zu setzen, wählen Sie `e` (Bearbeitung) und Feld 4 am Ende.
 
 | numb-form fragt | Was es bedeutet | Was Sie normalerweise tun |
 | --- | --- | --- |
+| `Language / Idioma / Sprache:` und `1, 2, 3 [1]:` | Nur gefragt, ob Sie in Schritt 2 keine Sprache gespeichert haben | Typ `1` (Englisch), `2` (Español) oder `3` (Deutsch); Enter nimmt die in den Klammern gezeigte Sprache. Die nächsten Fragen erscheinen in dieser Sprache; die Antwortbuchstaben bleiben `a`, `e`, `r`, `y` und `n` |
 | `Full name of the person processing the form:` | Nur gefragt, ob Sie Schritt 2 übersprungen haben | Geben Sie Ihren Namen ein; Enter bei der nächsten Frage verwendet es für jedes Formular in diesem Lauf |
 | `Is the existing folder "Foo Gmbh" this company's folder? (...) [y/N]` | Ein Ordner mit einem sehr ähnlichen Namen existiert bereits | `y`, wenn es sich um dieselbe Firma handelt (es wird nichts erstellt), andernfalls Enter. Beginnen Sie mit `numb-form -y`, um `y` auf alle diese zu beantworten: Jeder wird als `already has a folder: … (similar name, -y)` angezeigt. |
 | `Legal form (the name has none; Enter = "No legal form was found…", '-' = blank):` | Gefragt nur, wenn der Firmenname keine Rechtsform hat wie `GmbH` oder `S.A.` | Geben Sie es ein; Enter allein schreibt "Keine Rechtsform wurde online gefunden ..."; `-` lässt es leer |
@@ -110,6 +159,14 @@ Die Rechtsform wird dem Firmennamen entnommen, ohne zu fragen. numb-form fragt S
 | `Is this correct? [a]ccept, [e]dit a field, [r]eject:` | Das Formular wurde geschrieben; numb-form zeigt Teil A als das Formular jetzt liest | Typ `a` wenn es richtig ist; `e`, um eine Linie zu ändern; `r`, um sie wegzuwerfen. Es gibt hier keinen Standard: Sie müssen einen Brief eingeben |
 
 Am Ende zeigt numb-form eine Zusammenfassung, zum Beispiel `Done: 3 accepted, 8 already had a folder, 0 rejected, 0 skipped, 0 errors.` und wo sich das Protokoll befindet.
+
+Um das Ergebnis zu überprüfen:
+
+1. Zählen Sie die neuen Ordner in GWG. Es gibt eine für jedes akzeptierte Unternehmen.
+2. Öffnen Sie ein neues Formular in Word. Abschnitt A hat den Namen, die Rechtsform, den Registersatz, die Adresse, die Vertreter, das Datum von heute und Ihren Namen. Abschnitt B ist genau wie in der leeren Form.
+3. Wenn etwas falsch ist, sagt das Protokoll (der Pfad nach `Log:`), was numb-form für jedes Unternehmen getan hat.
+
+**Warnung:** Bearbeiten Sie die Excel-Liste nicht, während numb-form ausgeführt wird. numb-form überprüft, ob die Liste am Ende unverändert ist und meldet sie, wenn sie sich geändert hat.
 
 Sie können jederzeit mit **Ctrl+C** aufhören. Formulare, die Sie bereits akzeptiert haben, bleiben; das, an dem Sie gearbeitet haben, wird entfernt.
 

@@ -195,6 +195,59 @@ curl -fLO https://raw.githubusercontent.com/z4dm42f5kp-ux/numb-form/main/.github
 
 Una buena firma y una suma de verificación coincidente juntos prueban que el archivo es el que el flujo de trabajo de liberación construido.
 
+## En una red de empresas
+
+Las redes de compañías envían a menudo cada conexión a través de un proxy, inspeccionan las conexiones cifradas, o solo permiten a los anfitriones listados. numb-form sólo necesita estos hosts, sobre HTTPS (port 443), y sólo para instalar o actualizar:
+
+| Host | Usado para |
+| --- | --- |
+| `github.com` | las páginas de lanzamiento y descargas |
+| `objects.githubusercontent.com`, `release-assets.githubusercontent.com` | los archivos GitHub envía una descarga en |
+
+Las formas de relleno, numb-commit, numb-date y numb-typo nunca utilizan la red. `numb-form update` se niega a todos los otros huéspedes.
+
+### Un proxy
+
+**Windows** (10, 11): las líneas de instalación utilizan `Invoke-WebRequest`, que utiliza el sistema proxy en Windows. Si el proxy pide su registro de Windows, la descarga se detiene con `(407) Proxy Authentication Required`. Luego pega esta línea primero, en la misma ventana, y la línea de instalación después de ella:
+
+```
+[Net.WebRequest]::DefaultWebProxy.Credentials = [Net.CredentialCache]::DefaultNetworkCredentials; if ($?) { 'OK, the proxy gets your Windows sign-in in this window' }
+```
+
+`numb-form update` lee el proxy de la variable de entorno `HTTPS_PROXY` solamente, no de la configuración de Windows. Pídale al departamento de TI la dirección proxy, por ejemplo:
+
+```
+$env:HTTPS_PROXY = 'http://proxy.example.com:8080'; if ($?) { numb-form update stable }
+```
+
+La variable sólo tiene para esa ventana. `numb-form update` no puede responder a un proxy que pide el registro de Windows (NTLM o Kerberos). Utilice la línea de instalación con la línea anterior, o una carpeta compartida (bajo).
+
+**Unix-like** (macOS, Linux, BSD): `curl` y `numb-form update` ambos leen `HTTPS_PROXY`:
+
+```
+export HTTPS_PROXY=http://proxy.example.com:8080 && numb-form update stable
+```
+
+### Inspección de conexiones
+
+Algunos proxies descifran y reencriptan HTTPS con un certificado de la empresa. numb-form confía en él cuando la compañía lo ha instalado en el equipo: en Windows y macOS numb-form utiliza los certificados del sistema, y en Linux y BSD el archivo de certificado del sistema (`SSL_CERT_FILE` nombra otro). Las sumas de comprobación todavía protegen la descarga: un archivo cambiado en su forma no coincide y no se instala.
+
+### Instalación desde una carpeta compartida
+
+Cuando los ordenadores no pueden llegar a GitHub en absoluto, un administrador descarga una vez y lo pone en una carpeta compartida:
+
+1. Descargar `numb-form_windows_amd64.zip` y `SHA256SUMS` de la versión desde la página [releases](https://github.com/z4dm42f5kp-ux/numb-form/releases) en un equipo que puede llegar a GitHub.
+2. Compare the checksum of the archive with the table under [Checksums](#checksums), or verify it as in [Verifying who built a release](#verifying-who-built-a-release).
+3. Copia ambos archivos en una carpeta que los usuarios pueden leer y sólo los administradores pueden cambiar, por ejemplo `\\server\software\numb-form`.
+
+Cada usuario entonces se instala desde esa carpeta, sin acceso de red a GitHub. Reemplazar `\\server\software\numb-form` con la carpeta real:
+
+```
+& { $ErrorActionPreference = 'Stop'; $s = '\\server\software\numb-form'; $z = 'numb-form_windows_amd64.zip'; $d = Join-Path $env:LOCALAPPDATA 'Programs\numb-form'; New-Item -ItemType Directory -Force $d | Out-Null; Push-Location $d; try { Copy-Item (Join-Path $s $z) $z; $h = (Get-FileHash $z -Algorithm SHA256).Hash.ToLower(); if (-not (Select-String -Path (Join-Path $s 'SHA256SUMS') -SimpleMatch "$h  $z" -Quiet)) { throw 'CHECKSUM MISMATCH' }; Expand-Archive -Force $z -DestinationPath $d } finally { Remove-Item -ErrorAction SilentlyContinue $z; Pop-Location }; $p = [Environment]::GetEnvironmentVariable('Path', 'User'); if (-not $p) { $p = '' }; if (($p -split ';') -notcontains $d) { [Environment]::SetEnvironmentVariable('Path', ($p.TrimEnd(';') + ';' + $d).TrimStart(';'), 'User') }; & (Join-Path $d 'numb-form.exe') -version; 'OK, open a new PowerShell window' }
+```
+
+Imprimió la versión y `OK, open a new PowerShell window`. `CHECKSUM MISMATCH` significa que el archivo en la carpeta compartida está dañado o no pertenece a su `SHA256SUMS`: dígale al administrador. Para actualizar, el administrador reemplaza ambos archivos y cada usuario ejecuta la línea de nuevo. Se mantienen los ajustes.
+
 ## Aprovechamiento de la fuente
 
 El proyecto no tiene módulos de terceros: `go.mod` no tiene líneas `require` y la construcción no descarga nada más que Go. Los comandos a continuación construyen la misma liberación estable que los binarios arriba, de su etiqueta, con Go 1.21 o posterior. Utilizan un caché de construcción temporal que se elimina después, establece `GOTOOLCHAIN=local` para que Go nunca descargue otra cadena de herramientas, e instale en `~/.local/bin` (Windows: `%LOCALAPPDATA%\Programs\numb-form`). Un programa construido a partir de las impresiones fuente `dev` como su versión, y `numb-form update` no lo reemplaza.
