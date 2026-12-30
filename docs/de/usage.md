@@ -34,7 +34,17 @@ Unterstützte Formate sind in [formats.md](formats.md) aufgeführt. Die Einstell
 Ein Lauf läuft wie folgt ab:
 
 1. Die Vorlage wird mit einer Probefüllung jedes Feldes überprüft. Der Lauf stoppt, wenn Abschnitt A oder ein anderes Label als *Commercial Registry Number* nicht gefunden werden kann oder nicht leer ist.
-2. Der Name der Person, die das Formular verarbeitet, wird der Konfiguration entnommen oder einmal eingegeben.
+2. Die Sprache der Fragen und Nachrichten wird aus der `language`-Einstellung entnommen oder zuerst ausgewählt:
+
+   ```
+   Language / Idioma / Sprache:
+     1) English
+     2) Español
+     3) Deutsch
+   1, 2, 3 [1]:
+   ```
+
+   Enter nimmt die Sprache des Systems. Die Antwort kann auch `en`, `es`, `de` oder der Name der Sprache sein. Die Formulare sind in Englisch in jeder Sprache geschrieben, und die Antwortbriefe bleiben gleich (`a`, `e`, `r`, `y`, `n`). Dann wird der Name der Person, die das Formular verarbeitet, aus der Konfiguration übernommen oder einmal eingegeben.
 3. Mit `mode = review` wird der gesamte Arbeitsordner in `Downloads/numb-form-runs/<date>_<time>_<id>/` kopiert und alles nach diesem Schritt geschieht in der Kopie. Mit `mode = direct` (dem Standard) wird der Arbeitsordner selbst verwendet und das Protokoll geht in den Statusordner pro Benutzer.
 4. Firmennamen werden aus der Spalte mit der Überschrift `Customer Name` von oben nach unten gelesen. Alle anderen Spalten werden ignoriert, einschließlich `Report created`. numb-form schreibt niemals die Tabelle; seine SHA-256 Prüfsumme wird vor und nach dem Lauf überprüft.
 5. Für jedes Unternehmen werden die Ordner im Arbeitsordner und alle Unterordner durchsucht. Namen werden ohne Fall, Akzente und Umlaute (ü = u = ue), Interpunktion und Leerzeichen verglichen. Ein Match bedeutet, dass das Formular bereits existiert und das Unternehmen übersprungen wird. Ein Near Match wird dem Benutzer zur Bestätigung angezeigt. Ordner mit einer anderen Rechtsform stimmen nie überein: `Foo GmbH` und `Foo S.A.` sind unterschiedliche Unternehmen.

@@ -4,6 +4,30 @@
 
 Esta guía es para todos los que llenan los formularios de evaluación de riesgos en **Windows** (10, 11). No necesitas ningún conocimiento técnico. Sólo copia, pega y pulsa Enter. En **macOS, Linux o BSD**, instalar con [install.md](install.md); las preguntas y respuestas son las mismas, y los comandos unidos con `;` aquí se unen con `&&` allí.
 
+## Sinopsis
+
+Después de leer este guía, usted sabrá:
+
+* Cómo instalar numb-form y comprobar que la instalación funcionó.
+* Cómo guardar su nombre y el lenguaje de las preguntas.
+* Cómo iniciar numb-form en la carpeta correcta, y cómo decir que es la carpeta correcta.
+* Lo que cada pregunta significa y qué responder.
+* Cómo comprobar un formulario terminado.
+* Qué hacer cuando un mensaje parece que no esperas.
+
+Antes de leer esta guía, usted debe saber:
+
+* Donde está la carpeta de trabajo de su equipo (GWG).
+* Cómo abrir una carpeta en File Explorer.
+
+Si nunca ha pegado un comando en una ventana, lea [Terminals y shells](shells.md) primero.
+
+Todo el procedimiento, desde la instalación hasta la comprobación de un formulario:
+
+![The whole procedure: install, save your name and language, open the GWG folder, start numb-form, answer the questions, check the summary and one form, and later fill the report dates](../diagrams/pipeline.svg)
+
+Las cajas azules son lo que haces, las cajas verdes son lo que debes ver antes de continuar, y la caja roja significa parar. Las secciones numeradas a continuación dicen lo mismo en palabras.
+
 ## Palabras utilizadas en esta guía
 
 Carpeta **working**
@@ -61,12 +85,15 @@ Las empresas que ya tienen una carpeta se saltan. La lista de Excel nunca se cam
    <!-- /install:windows -->
 
 3. Espera hasta que diga `OK, open a new PowerShell window`. Cierra la ventana.
+4. Comprueba la instalación. Abra una nueva ventana Windows PowerShell, escriba `numb-form -version` y presione **Enter**. Responde con la versión, por ejemplo `numb-form v1.8.0`.
 
-No necesita derechos de administrador. Si dice `CHECKSUM MISMATCH`, la descarga fue dañada o cambiada: no continuar, y decir a quien se ocupa de la herramienta.
+No necesita derechos de administrador.
+
+**Nota:** En una red de empresa la descarga puede ser bloqueada por un proxy o un firewall. Si la línea termina con un mensaje rojo como `Unable to connect to the remote server` o `(407) Proxy Authentication Required`, consulte [En una red de empresa](install.md#in-a-company-network). Si dice `CHECKSUM MISMATCH`, la descarga fue dañada o cambiada: no continuar, y decir a quien se ocupa de la herramienta.
 
 Para actualizar numb-form más tarde, consulte [Reinstalar o actualizar](#reinstall-or-update).
 
-## 2. Guarda tu nombre (una vez)
+## 2. Guarda tu nombre y tu idioma (una vez)
 
 Tu nombre entra en el campo *Person Processing the Form*. Abra Windows PowerShell de nuevo y escriba, con su propio nombre:
 
@@ -76,13 +103,30 @@ numb-form config set person "Erika Mustermann"
 
 Responde a `Saved person = Erika Mustermann`. Si salta este paso, numb-form pide su nombre cada vez.
 
+numb-form puede hacer sus preguntas en inglés, español o alemán. Las formas siempre están escritas en inglés. Para guardar su idioma, escriba una de estas líneas y presione **Enter**:
+
+```
+numb-form config set language en
+```
+
+```
+numb-form config set language es
+```
+
+```
+numb-form config set language de
+```
+
+Responde, por ejemplo, `Saved language = de`. Si se salta esto, numb-form pide el idioma primero, cada vez.
+
 ## 3. Rellene los formularios (cada vez)
 
 1. Open the **GWG** folder in File Explorer, the folder that contains `3. Übersichten`.
 2. Haga clic una vez en el **address bar** en la parte superior de la ventana (donde se muestra la ruta de la carpeta), escriba `powershell` y pulse **Enter**. Una ventana azul abre que ya está "en" la carpeta GWG.
-3. Tipo `numb-form` y pulse **Enter**.
+3. Compruebe que la ventana está en la carpeta correcta. La línea donde se escribe termina con el camino de GWG y `>`, por ejemplo `PS H:\GWG>`. Si muestra otra carpeta, cierre la ventana y repita el paso 2.
+4. Tipo `numb-form` y pulse **Enter**.
 
-numb-form muestra primero lo que encontró:
+numb-form pide primero el idioma, a menos que haya guardado uno en el paso 2. Luego muestra lo que encontró:
 
 ```
 Working folder: H:\GWG
@@ -90,7 +134,9 @@ Spreadsheet:    3. Übersichten\Kundenliste.xlsx (read only)
 Template:       Appendix A - Risk Assesment.docx
 ```
 
-Si eso es correcto, pasa por las empresas una a una.
+Check all three lines. If one of them is wrong, press **Ctrl+C** to stop: nothing has been written yet. If they are right, it goes through the companies one by one.
+
+**Tip:** `numb-form` también se puede iniciar desde cualquier carpeta con `numb-form -root "H:\GWG"`.
 
 ## 4. Las preguntas y qué responder
 
@@ -98,10 +144,13 @@ Muchas preguntas muestran una sugerencia entre corchetes, como `[GmbH]` o `[y/N]
 
 Cada empresa comienza con una línea como `[3/11] Foo GmbH  (Customer ID D1001, row 5)`: la tercera de once empresas, su número de cliente y su fila en la lista de Excel.
 
+![Las preguntas para una empresa: una carpeta que existe se salta, se pregunta una carpeta similar, entonces la forma legal si el nombre no tiene ninguno, la dirección, los representantes, y el cheque de la forma escrita](../diagrams/company.svg)
+
 La forma legal se toma del nombre de la empresa sin preguntar. numb-form le pide la dirección y los representantes; no busca nada en línea. Para encontrarlos, dale a un asistente de AI [the AI prompt](ai-prompt.md) y el nombre de la empresa, y compruebe su respuesta contra sus fuentes internas. *Commercial Registry Number* siempre obtiene la frase "No se encontró ningún número de registro comercial en línea consulta fuentes internas para más información"; para poner el número en su lugar, seleccione `e` (edita) y campo 4 al final.
 
 | numb-form pregunta | Lo que significa | Lo que normalmente haces |
 | --- | --- | --- |
+| `Language / Idioma / Sprache:` y `1, 2, 3 [1]:` | Sólo se le preguntó si no guardaba un idioma en el paso 2 | Tipo `1` (inglés), `2` (Español) o `3` (Deutsch); Entrar toma el idioma mostrado en los corchetes. Las siguientes preguntas aparecen en ese idioma; las letras de respuesta permanecen `a`, `e`, `r`, `y` y `n` |
 | `Full name of the person processing the form:` | Sólo preguntaba si saltaste el paso 2 | Escriba su nombre; Ingrese en la siguiente pregunta lo utiliza para cada forma en esta carrera |
 | `Is the existing folder "Foo Gmbh" this company's folder? (...) [y/N]` | Una carpeta con un nombre muy similar ya existe | `y` si es la misma empresa (nada se crea), de lo contrario Enter. Comience con `numb-form -y` para responder `y` a todos estos: cada uno se muestra como `already has a folder: … (similar name, -y)` |
 | `Legal form (the name has none; Enter = "No legal form was found…", '-' = blank):` | Se le preguntó solamente cuando el nombre de la empresa no tiene forma legal como `GmbH` o `S.A.` | Escribelo; Entra solo escribe "No se encontró forma legal en línea ..."; `-` deja en blanco |
@@ -110,6 +159,14 @@ La forma legal se toma del nombre de la empresa sin preguntar. numb-form le pide
 | `Is this correct? [a]ccept, [e]dit a field, [r]eject:` | El formulario ha sido escrito; numb-form muestra la parte A como el formulario ahora lee | Tipo `a` si es correcto; `e` para cambiar una línea; `r` para tirarlo lejos. No hay defecto aquí: debe escribir una carta |
 
 Al final numb-form muestra un resumen, por ejemplo `Done: 3 accepted, 8 already had a folder, 0 rejected, 0 skipped, 0 errors.` y dónde está el registro.
+
+Para comprobar el resultado:
+
+1. Cuenta las nuevas carpetas en GWG. Hay uno para cada compañía aceptada.
+2. Abre una nueva forma en Word. La sección A tiene el nombre, la forma legal, la frase del registro, la dirección, los representantes, la fecha de hoy y su nombre. La sección B es exactamente como en la forma vacía.
+3. Si algo está mal, el registro (el camino después de `Log:`) dice lo que numb-form hizo por cada empresa.
+
+**Advertencia:** No edite la lista de Excel mientras se ejecuta numb-form. numb-form comprueba que la lista no se cambia al final e informa si cambia.
 
 You can stop at any time with **Ctrl+C**. Forms you already accepted stay; the one you were working on is removed.
 

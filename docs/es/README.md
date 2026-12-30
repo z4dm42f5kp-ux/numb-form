@@ -10,7 +10,8 @@ Español: [docs/es/README.md](README.md) · Deutsch: [docs/de/README.md](../de/R
 
 **Nuevo aquí? Lea la guía [step-by-step](guide.md).** No necesita conocimientos técnicos.
 
-* Instala: [docs/install.md](install.md)
+* Instala: [docs/install.md](install.md), también detrás de un proxy de empresa o de una carpeta compartida
+* Terminales, pegado y cita: [docs/shells.md](shells.md)
 * Use: [numb-form](usage.md), [numb-commit](numb-commit.md), [numb-date](numb-date.md), [numb-typo](numb-typo.md)
 * Configuración: [docs/configuration.md](configuration.md)
 * Encontrar la dirección y los representantes con un asistente de inteligencia artificial: [docs/ai-prompt.md](ai-prompt.md)

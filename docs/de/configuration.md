@@ -75,6 +75,9 @@ Die Programme, die einen Schlüssel verwenden, sind in Klammern benannt: **form*
 `person =` [form]
 : Name der Person, die das Formular bearbeitet; leer bedeutet einmal pro Durchlauf fragen.
 
+`language =`
+: Sprache der Fragen und Nachrichten von numb-form: `en` (Englisch), `es` (Spanisch) oder `de` (Deutsch). Leere bedeutet, am Anfang jedes Laufs zu fragen, mit der Sprache des Systems (`LC_ALL`, `LC_MESSAGES`, `LANG`, `LANGUAGE`) als Standard. Der in die Formulare geschriebene Text ist in jeder Sprache Englisch.
+
 `date_format = DD/MM/YYYY` [form]
 : Bewertungsdatum; Token `DD`, `MM`, `YYYY`, `YY`. numb-date schreibt immer `DD-MM-YYYY`.
 

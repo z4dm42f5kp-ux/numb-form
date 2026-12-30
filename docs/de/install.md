@@ -195,6 +195,59 @@ curl -fLO https://raw.githubusercontent.com/z4dm42f5kp-ux/numb-form/main/.github
 
 Eine gute Signatur und eine passende Prüfsumme zusammen beweisen, dass das Archiv das ist, was der Release-Workflow erstellt hat.
 
+## In einem Firmennetzwerk
+
+Firmennetzwerke senden oft jede Verbindung über einen Proxy, prüfen verschlüsselte Verbindungen oder erlauben nur aufgelistete Hosts. numb-form benötigt nur diese Hosts über HTTPS (Port 443) und nur zum Installieren oder Aktualisieren:
+
+| Gastgeber | Verwendet für |
+| --- | --- |
+| `github.com` | die Release-Seiten und Downloads |
+| `objects.githubusercontent.com`, `release-assets.githubusercontent.com` | die Dateien GitHub sendet einen Download an |
+
+Formulare ausfüllen, numb-commit, numb-date und numb-typo verwenden nie das Netzwerk. `numb-form update` lehnt jeden anderen Host ab.
+
+### Ein Proxy
+
+**Windows** (10, 11): Die Installationszeilen verwenden `Invoke-WebRequest`, das den Proxysatz in Windows verwendet. Wenn der Proxy nach Ihrer Windows-Anmeldung fragt, wird der Download mit `(407) Proxy Authentication Required` beendet. Fügen Sie dann diese Zeile zuerst im selben Fenster und die Installationszeile danach ein:
+
+```
+[Net.WebRequest]::DefaultWebProxy.Credentials = [Net.CredentialCache]::DefaultNetworkCredentials; if ($?) { 'OK, the proxy gets your Windows sign-in in this window' }
+```
+
+`numb-form update` liest den Proxy nur aus der Umgebungsvariablen `HTTPS_PROXY`, nicht aus den Windows-Einstellungen. Fragen Sie die IT-Abteilung nach der Proxy-Adresse, dann zum Beispiel:
+
+```
+$env:HTTPS_PROXY = 'http://proxy.example.com:8080'; if ($?) { numb-form update stable }
+```
+
+Die Variable gilt nur für dieses Fenster. `numb-form update` kann keinen Proxy beantworten, der nach der Windows-Anmeldung fragt (NTLM oder Kerberos). Verwenden Sie die Installationszeile mit der Zeile oben oder einen freigegebenen Ordner (unten).
+
+**Unix-like** (macOS, Linux, BSD): `curl` und `numb-form update` lesen beide `HTTPS_PROXY`:
+
+```
+export HTTPS_PROXY=http://proxy.example.com:8080 && numb-form update stable
+```
+
+### Geprüfte Verbindungen
+
+Einige Proxies entschlüsseln und verschlüsseln HTTPS mit einem Zertifikat des Unternehmens. numb-form vertraut ihm, wenn das Unternehmen es auf dem Computer installiert hat: Unter Windows und macOS verwendet numb-form die Zertifikate des Systems und unter Linux und BSD die Zertifikatsdatei des Systems (`SSL_CERT_FILE` benennt eine andere). Die Prüfsummen schützen weiterhin den Download: Eine auf dem Weg geänderte Datei stimmt nicht überein und wird nicht installiert.
+
+### Installieren aus einem freigegebenen Ordner
+
+Wenn die Computer GitHub überhaupt nicht erreichen können, lädt ein Administrator ein Release einmal herunter und legt es in einen freigegebenen Ordner:
+
+1. Laden Sie `numb-form_windows_amd64.zip` und `SHA256SUMS` des Releases von der [releases-Seite](https://github.com/z4dm42f5kp-ux/numb-form/releases) auf einen Computer herunter, der GitHub erreichen kann.
+2. Vergleichen Sie die Prüfsumme des Archivs mit der Tabelle unter [Checksums](#checksums) oder überprüfen Sie sie wie in [Verifying, wer ein Release](#verifying-who-built-a-release) erstellt hat.
+3. Kopieren Sie beide Dateien in einen Ordner, den Benutzer lesen und nur Administratoren ändern können, z. B. `\\server\software\numb-form`.
+
+Jeder Benutzer installiert dann aus diesem Ordner, ohne Netzwerkzugriff auf GitHub. Ersetzen Sie `\\server\software\numb-form` durch den echten Ordner:
+
+```
+& { $ErrorActionPreference = 'Stop'; $s = '\\server\software\numb-form'; $z = 'numb-form_windows_amd64.zip'; $d = Join-Path $env:LOCALAPPDATA 'Programs\numb-form'; New-Item -ItemType Directory -Force $d | Out-Null; Push-Location $d; try { Copy-Item (Join-Path $s $z) $z; $h = (Get-FileHash $z -Algorithm SHA256).Hash.ToLower(); if (-not (Select-String -Path (Join-Path $s 'SHA256SUMS') -SimpleMatch "$h  $z" -Quiet)) { throw 'CHECKSUM MISMATCH' }; Expand-Archive -Force $z -DestinationPath $d } finally { Remove-Item -ErrorAction SilentlyContinue $z; Pop-Location }; $p = [Environment]::GetEnvironmentVariable('Path', 'User'); if (-not $p) { $p = '' }; if (($p -split ';') -notcontains $d) { [Environment]::SetEnvironmentVariable('Path', ($p.TrimEnd(';') + ';' + $d).TrimStart(';'), 'User') }; & (Join-Path $d 'numb-form.exe') -version; 'OK, open a new PowerShell window' }
+```
+
+Es druckt die Version und `OK, open a new PowerShell window`. `CHECKSUM MISMATCH` bedeutet, dass das Archiv im freigegebenen Ordner beschädigt ist oder nicht zu seinem `SHA256SUMS` gehört: informieren Sie den Administrator. Zum Aktualisieren ersetzt der Administrator beide Dateien und jeder Benutzer führt die Zeile erneut aus. Einstellungen werden beibehalten.
+
 ## Bauen aus der Quelle
 
 Das Projekt hat keine Module von Drittanbietern: `go.mod` hat keine `require`-Linien und der Build lädt nichts als Go selbst herunter. Die Befehle unten bauen die gleiche stabile Freigabe wie die Binärdateien oben, von seinem Tag, mit Go 1.21 oder höher. Sie verwenden einen temporären Build-Cache, der danach gelöscht wird, legen `GOTOOLCHAIN=local` so fest, dass Go niemals eine andere Toolchain herunterlädt, und installieren in `~/.local/bin` (Windows: `%LOCALAPPDATA%\Programs\numb-form`). Ein Programm, das aus der Quelle erstellt wurde, druckt `dev` als Version, und `numb-form update` ersetzt es nicht.

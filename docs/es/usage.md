@@ -34,7 +34,17 @@ Los formatos compatibles se enumeran en [formats.md](formats.md). Los ajustes se
 A run proceeds as follows:
 
 1. La plantilla se revisa con un llenado de ensayo de cada campo. La carrera se detiene si la sección A, o cualquier etiqueta que no sea *Commercial Registry Number*, no se puede encontrar o no está vacía.
-2. El nombre de la persona que procesa el formulario se toma de la configuración, o se escribe una vez.
+2. El idioma de las preguntas y mensajes se toma desde el entorno `language`, o se elige primero:
+
+   ```
+   Language / Idioma / Sprache:
+     1) English
+     2) Español
+     3) Deutsch
+   1, 2, 3 [1]:
+   ```
+
+   Entrar toma el lenguaje del sistema. La respuesta también puede ser `en`, `es`, `de` o el nombre del idioma. Los formularios están escritos en inglés en cada idioma, y las letras de respuesta permanecen iguales (`a`, `e`, `r`, `y`, `n`). Luego el nombre de la persona que procesa el formulario se toma de la configuración, o se escribe una vez.
 3. Con `mode = review`, toda la carpeta de trabajo se copia a `Downloads/numb-form-runs/<date>_<time>_<id>/` y todo después de este paso sucede en la copia. Con `mode = direct` (el predeterminado), la carpeta de trabajo en sí se utiliza y el registro va a la carpeta de estado por usuario.
 4. Los nombres de las empresas se leen desde la columna encabezada `Customer Name`, de arriba a abajo. Todas las demás columnas son ignoradas, incluyendo `Report created`. numb-form nunca escribe la hoja de cálculo; su suma de comprobación SHA-256 se revisa antes y después de la carrera.
 5. Para cada empresa, las carpetas en la carpeta de trabajo y todos sus subcarpetas son buscados. Los nombres son comparados ignorando caso, acentos y umlauts (ü = u = ue), puntuación y espacios. Un partido significa que la forma ya existe, y la compañía está saltada. Un partido cercano se muestra al usuario para confirmar. Las carpetas con una forma legal diferente nunca coinciden: `Foo GmbH` y `Foo S.A.` son diferentes empresas.
