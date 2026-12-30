@@ -11,8 +11,7 @@ the date of each new form into its *Report created* cell, after you
 agree, and changes nothing else.
 
 Español: [docs/es/README.md](docs/es/README.md) ·
-Deutsch: [docs/de/README.md](docs/de/README.md) ·
-Português: [docs/pt/README.md](docs/pt/README.md)
+Deutsch: [docs/de/README.md](docs/de/README.md)
 
 **New here? Read the [step-by-step guide](docs/guide.md).**
 It needs no technical knowledge.

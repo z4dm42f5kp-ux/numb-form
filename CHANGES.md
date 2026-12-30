@@ -12,8 +12,9 @@ Releases up to v1.2.1 are described on the
 
 * The documentation is also translated to Portuguese, in `docs/pt`,
   by the same machine translation (Argos Translate) as Spanish and
-  German. The README links to it. `numb-form man` and the questions of
-  numb-form stay in English, Spanish and German.
+  German. `numb-form man`, the README's language links and the
+  questions of numb-form stay in English, Spanish and German until
+  `docs/pt` exists on `main`.
 
 ## v1.8.0
 
