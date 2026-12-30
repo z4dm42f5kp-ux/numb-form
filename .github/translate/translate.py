@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Translate the English documentation to Spanish and German with Argos
+"""Translate the English documentation to Spanish, German and Portuguese with Argos
 Translate, without touching code blocks, inline code, commands or URLs.
 
 Run by .github/workflows/translate.yml. The English files are
@@ -38,7 +38,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 INDEX = ("https://raw.githubusercontent.com/argosopentech/argospm-index/"
          "ff90de60728f7c1338ff6b75974e4c89b2442d22/index.json")
 PINS = HERE / "models.sha256"
-LANGS = {"es": "Español", "de": "Deutsch"}
+LANGS = {"es": "Español", "de": "Deutsch", "pt": "Português"}
 SOURCES = ["README.md", "SECURITY.md", "docs/guide.md", "docs/install.md", "docs/usage.md", "docs/numb-commit.md",
            "docs/numb-date.md", "docs/numb-typo.md",
            "docs/configuration.md",
@@ -48,6 +48,8 @@ NOTE = {
           "La versión en inglés es la que vale.",
     "de": "> Maschinelle Übersetzung (Argos Translate) des [englischen Originals]({src}). "
           "Maßgeblich ist die englische Fassung.",
+    "pt": "> Tradução automática (Argos Translate) do [original em inglês]({src}). "
+          "A versão em inglês é a que vale.",
 }
 MAX_MODEL = 500 * 1024 * 1024
 
@@ -109,7 +111,7 @@ GLOSSARY = sorted([
     "numb-form", "numb-commit", "NUMB-FORM", "Appendix A - Risk Assesment", "Appendix A",
     "3. Übersichten", "Company Name", "Report created", "Customer ID", "Downloads",
     "Information About the Contracting Party", "Name / Company Name of the Contracting Party",
-    "Date of the evaluation", "Person Processing the Form", "Español", "Deutsch", "Commercial Registry Number",
+    "Date of the evaluation", "Person Processing the Form", "Español", "Deutsch", "Português", "Commercial Registry Number",
     "Authorized Representatives", "Legal form", "Headquarters / Address",
     "Impressum", "Aviso legal", "GLEIF", "Wikidata", "Companies House", "Argos Translate",
     "Sigstore", "cosign", "Docker", "Podman", "Kubernetes", "Command Prompt", "PowerShell",

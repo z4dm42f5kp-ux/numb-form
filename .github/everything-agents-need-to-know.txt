@@ -44,7 +44,7 @@ what a person sees. Go standard library only; no third-party modules.
 * Never add online lookups for companies, web search or scraping.
 * Never test locally; tests run on GitHub (AGENTS.md, "Changing the
   code"). Compile checks are fine.
-* Never edit docs/es or docs/de; the translate workflow writes them.
+* Never edit docs/es, docs/de or docs/pt; the translate workflow writes them.
 * Keys and tokens only from environment variables, never in files.
 * Ask the owner before anything hard to undo or visible outside the
   repository.
@@ -83,8 +83,8 @@ After the owner merges one:
    it. Because the stack uses merge commits, that rebase often fails and
    the pull request shows a conflict ("dirty").
 2. Fix: merge origin/main into the next branch with a merge commit. Keep
-   the branch's own files; take main's docs/es and docs/de (main gains a
-   translation commit after every merge). Check that only translations
+   the branch's own files; take main's docs/es, docs/de and docs/pt
+   (main gains a translation commit after every merge). Check that only translations
    differ from the branch before the merge.
 3. Merge that branch forward into every later branch, one merge commit
    each, and push without force.
@@ -113,8 +113,8 @@ Workflows (.github/workflows):
                      history scan; on every pull request, push and night.
   formats            LibreOffice format tests; every pull request, push
                      and night.
-  translate          writes docs/es and docs/de; overlapping runs cancel
-                     each other, so re-run one at a time.
+  translate          writes docs/es, docs/de and docs/pt; overlapping
+                     runs cancel each other, so re-run one at a time.
   release-approval   after a merge: waits for the owner's approval.
   release            on a tag: archives, checksums, signatures, image.
   edge               the rolling build (release tag "edge").

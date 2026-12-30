@@ -1,6 +1,6 @@
 name: translate
 
-# Regenerates docs/es and docs/de from the English documentation with
+# Regenerates docs/es, docs/de and docs/pt from the English documentation with
 # Argos Translate. Runs on macOS arm64 because PyTorch (needed by
 # argostranslate) has no multi-gigabyte CUDA dependencies there.
 
@@ -52,13 +52,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add docs/es docs/de .github/translate/models.sha256
+          git add docs/es docs/de docs/pt .github/translate/models.sha256
           if git diff --cached --quiet; then
             echo "Translations are up to date."
             exit 0
           fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -m "docs: update Spanish and German translations (Argos Translate)"
+            commit -m "docs: update Spanish, German and Portuguese translations (Argos Translate)"
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
           # A push with the workflow token starts no workflow: rebuild the
           # rolling release so it includes the translations.
