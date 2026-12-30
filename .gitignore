@@ -25,3 +25,7 @@ numb-form-runs/
 
 # Go fuzzing corpora created locally
 testdata/fuzz/
+
+# Python bytecode
+__pycache__/
+*.pyc
