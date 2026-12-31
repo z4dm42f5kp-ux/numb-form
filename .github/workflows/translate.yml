@@ -1,8 +1,8 @@
 name: translate
 
 # Regenerates docs/es and docs/de from the English documentation with
-# Argos Translate. Runs on macOS arm64 because PyTorch (needed by
-# argostranslate) has no multi-gigabyte CUDA dependencies there.
+# Argos Translate. Runs on Linux, which has far more hosted runners than
+# macOS arm64 (macOS jobs were cancelled unstarted for lack of runners).
 
 on:
   push:
@@ -31,7 +31,7 @@ concurrency:
 
 jobs:
   translate:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     permissions:
       contents: write # commit the translations
       actions: write  # start the rolling build, which this push cannot start
@@ -65,4 +65,4 @@ jobs:
           gh workflow run edge.yml --repo "$GITHUB_REPOSITORY" --ref main
       - name: Remove downloaded models
         if: always()
-        run: rm -rf "$HOME/.local/share/argos-translate" "$HOME/.local/cache/argos-translate" "$HOME/Library/Caches/pip"
+        run: rm -rf "$HOME/.local/share/argos-translate" "$HOME/.local/cache/argos-translate" "$HOME/.cache/pip"
