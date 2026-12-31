@@ -45,9 +45,9 @@ A run proceeds as follows:
    ```
 
    Entrar toma el lenguaje del sistema. La respuesta también puede ser `en`, `es`, `de` o el nombre del idioma. Los formularios están escritos en inglés en cada idioma, y las letras de respuesta permanecen iguales (`a`, `e`, `r`, `y`, `n`). Luego el nombre de la persona que procesa el formulario se toma de la configuración, o se escribe una vez.
-3. Con `mode = review`, toda la carpeta de trabajo se copia a `Downloads/numb-form-runs/<date>_<time>_<id>/` y todo después de este paso sucede en la copia. Con `mode = direct` (el predeterminado), la carpeta de trabajo en sí se utiliza y el registro va a la carpeta de estado por usuario.
+3. Con `mode = review`, toda la carpeta de trabajo se copia a `Downloads/numb-form-runs/<date>_<time>_<id>/` y todo después de este paso sucede en la copia. Con `mode = direct` (el predeterminado), se utiliza la carpeta de trabajo misma y el registro va a la carpeta de estado por usuario.
 4. Los nombres de las empresas se leen desde la columna encabezada `Customer Name`, de arriba a abajo. Todas las demás columnas son ignoradas, incluyendo `Report created`. numb-form nunca escribe la hoja de cálculo; su suma de comprobación SHA-256 se revisa antes y después de la carrera.
-5. Para cada empresa, las carpetas en la carpeta de trabajo y todos sus subcarpetas son buscados. Los nombres son comparados ignorando caso, acentos y umlauts (ü = u = ue), puntuación y espacios. Un partido significa que la forma ya existe, y la compañía está saltada. Un partido cercano se muestra al usuario para confirmar. Las carpetas con una forma legal diferente nunca coinciden: `Foo GmbH` y `Foo S.A.` son diferentes empresas.
+5. Para cada empresa, se buscan las carpetas de la carpeta de trabajo y todos sus subcarpetas. Los nombres se comparan ignorando caso, acentos y umlauts (ü = u = ue), puntuación y espacios. Un partido significa que la forma ya existe, y la compañía está saltada. Un partido cercano se muestra al usuario para confirmar. Las carpetas con una forma legal diferente nunca coinciden: `Foo GmbH` y `Foo S.A.` son diferentes empresas.
 6. Para una nueva empresa, el usuario escribe la dirección de la sede y los representantes autorizados. Todo lo demás está lleno sin preguntas.
 7. Una carpeta llamada después de la creación de la empresa. La plantilla se copia en ella como `<template name> - <Company Name>.<ext>`, y la sección A se llena.
 8. El documento se lee de nuevo del disco y se muestra. El usuario lo acepta, edita un campo o lo rechaza; se elimina una carpeta rechazada.
@@ -78,7 +78,7 @@ Cuando un valor queda vacío (Enter solo), el campo lee:
 
 **numb-date** llena la columna *Report created* de la hoja de cálculo de los formularios: ver [numb-date.md](numb-date.md).
 
-**numb-typo** corrige las ciudades y los países perdidos o cortados escritos después de los nombres de la empresa en la hoja de cálculo: ver [numb-typo.md](numb-typo.md).
+**numb-typo** corrige las ciudades y países desechados o descompuestos escritos después de los nombres de la empresa en la hoja de cálculo: ver [numb-typo.md](numb-typo.md).
 
 ## COMMANDS
 
@@ -98,10 +98,10 @@ Cuando un valor queda vacío (Enter solo), el campo lee:
 : Switch back to the version that the last `update` replaced. The version rolled back from is kept in its place, so a second `rollback` returns to it. Without a kept version, install a release by number instead: `numb-form update v0.1.1`.
 
 `man` [*topic*] [`en` | `es` | `de`]
-: Mostrar este manual en el terminal, como menos(1): las teclas actúan inmediatamente, sin Enter. Espacio o páginaAbajo: siguiente página; b o PageUp: página anterior; Enter, j o Down: siguiente línea; k o Up: línea anterior; g o Home: start; G o End: end; /text and Enter: search, n y N: siguiente y último partido; h: help; q: quit. En macOS, Linux y los BSD se utiliza el `less` instalado cuando hay uno. Sin un tema se muestra todo el manual, comenzando por el guía. Temas: `guide`, `usage`, `numb-commit`, `numb-date`, `numb-typo`, `configuration`, `install`, `formats`, `containers`, `security`; `numb-form man topics` los lista. El idioma sigue `LANG`, o se da. `numb-form man -install` hace que `man numb-form` funcione: en Linux, macOS y BSD escribe la página manual a `~/.local/share/man/man1` (refreshed by `numb-form update`); en Windows escribe `man.cmd` junto a `numb-form.exe`, para Command Prompt. Windows PowerShell mantiene `man` por su propia ayuda: allí, escriba `numb-form man`.
+: Mostrar este manual en el terminal, como menos(1): las teclas actúan inmediatamente, sin Enter. Espacio o páginaAbajo: siguiente página; b o PageUp: página anterior; Enter, j o Down: siguiente línea; k o Up: línea anterior; g o Inicio: start; G o End: end; /text and Enter: search, n y N: siguiente y último partido; h: help; q: quit. En macOS, Linux y los BSD se utiliza el `less` instalado cuando hay uno. Sin un tema se muestra todo el manual, comenzando por el guía. Temas: `guide`, `usage`, `numb-commit`, `numb-date`, `numb-typo`, `configuration`, `install`, `formats`, `containers`, `security`; `numb-form man topics` los lista. El idioma sigue `LANG`, o se da. `numb-form man -install` hace que `man numb-form` funcione: en Linux, macOS y BSDs escribe la página manual a `~/.local/share/man/man1` (refreshed by `numb-form update`); en Windows escribe `man.cmd` junto a `numb-form.exe`, para Command Prompt. Windows PowerShell mantiene `man` por su propia ayuda: allí, escriba `numb-form man`.
 
 `update` [`stable` | `rolling` | *v1.2.3*]
-: Sustitúyase el `numb-form` y `numb-commit`: **stable** con la última versión estable, **rolling** con la construcción de rodadura actual de `main` (reconstruido después de cada cambio; `edge` es aceptado como un nombre antiguo), o *v1.2.3*. La versión reemplazada se mantiene junto a los programas como `numb-form.previous` y `numb-commit.previous` para `rollback`. Funciona como lo hacen los comandos de instalación: el archivo y `SHA256SUMS` se descargan sobre HTTPS de GitHub solamente, la suma de comprobación debe coincidir, y el nuevo `numb-form` debe comenzar antes de que nada sea reemplazado. Sin un argumento se utiliza el canal de la construcción de ejecución. Se mantienen los ajustes. Refusado con `-offline`, con `online = no`, y para construcciones de origen. En Windows el viejo programa es renombrado a `numb-form.old.exe` y eliminado al siguiente inicio.
+: Sustitúyase el `numb-form` y `numb-commit`: **stable** con la última versión estable, **rolling** con la construcción de rodadura actual de `main` (reconstruido después de cada cambio; `edge` es aceptado como un nombre antiguo), o *v1.2.3* exactamente. La versión reemplazada se mantiene junto a los programas como `numb-form.previous` y `numb-commit.previous` para `rollback`. Funciona como lo hacen los comandos de instalación: el archivo y `SHA256SUMS` se descargan sobre HTTPS de GitHub solamente, la suma de comprobación debe coincidir, y el nuevo `numb-form` debe comenzar antes de que nada sea reemplazado. Sin un argumento se utiliza el canal de la construcción de ejecución. Se mantienen los ajustes. Refusado con `-offline`, con `online = no`, y para construcciones de origen. En Windows el viejo programa es renombrado a `numb-form.old.exe` y eliminado al siguiente inicio.
 
 ## OPTIONS
 
@@ -115,7 +115,7 @@ Cuando un valor queda vacío (Enter solo), el campo lee:
 : Con `update`: negarse a contactar con GitHub.
 
 `-root dir`
-: Use *dir* como la carpeta de trabajo en lugar de detectarla.
+: Utilice *dir* como la carpeta de trabajo en lugar de detectarla.
 
 `-downloads dir`
 : Modo de revisión: ponga la copia en *dir*.

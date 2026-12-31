@@ -11,7 +11,7 @@ Nachdem Sie dieses Kapitel gelesen haben, werden Sie wissen:
 * Welches Fenster ist welches: Windows PowerShell, PowerShell 7, Command Prompt, Windows Terminal und die Terminals von macOS und Linux.
 * Wie man jeden von ihnen in einem Ordner öffnet.
 * Wie man einen Befehl einfügt und warum sich das Einfügen unterscheidet.
-* Wie man sagt, dass ein Befehl beendet ist und ob es funktioniert hat.
+* Wie man sagt, dass ein Befehl beendet ist und ob er funktioniert hat.
 * Wie Befehle in jeder Shell verbunden und zitiert werden.
 
 ## In diesem Kapitel verwendete Wörter
@@ -36,7 +36,7 @@ Nachdem Sie dieses Kapitel gelesen haben, werden Sie wissen:
 | macOS, promptes Ende in `%` | `zsh` im Terminal | **Finder**, **Applications**, **Utilities**, **Terminal**. In einem Ordner: Rechtsklicken Sie auf den Ordner, **Services**, **Neues Terminal bei Folder** |
 | Linux oder BSD, promptes Ende in `$` | normalerweise `bash` oder `sh` | hängt vom Desktop ab, oft **Ctrl+Alt+T** |
 
-Das Handbuch verwendet Windows PowerShell 5.1, weil jeder Windows 10 und 11 Computer es hat. Jeder numb-form-Befehl funktioniert in all diesen Shells. Nur die verbundenen Befehle der Anlage unterscheiden sich (siehe [Joining commands](#joining-commands)).
+Das Handbuch verwendet Windows PowerShell 5.1, weil jeder Windows 10 und 11 Computer es hat. Jeder numb-form-Befehl funktioniert in all diesen Shells. Nur die verknüpften Befehle der Anlage unterscheiden sich (siehe [Joining commands](#joining-commands)).
 
 Um die Version von PowerShell zu überprüfen, geben Sie Folgendes ein:
 
@@ -56,7 +56,7 @@ Kopieren Sie einen Befehl aus der Dokumentation mit dem Kopiersymbol am rechten 
 | --- | --- | --- |
 | Windows PowerShell und Command Prompt (das klassische Konsolenfenster) | **right-click** | Der Text wird sofort ohne Menü eingefügt. **Ctrl + V** Funktioniert auch unter Windows 10 und 11 |
 | Windows Terminal | **Ctrl + V** | Ein Rechtsklick fügt ein oder öffnet ein Menü, abhängig von seinen Einstellungen |
-| Terminal auf macOS | **Cmd+V** | |
+| Terminal auf macOS | **Cmd + V** | |
 | Linux und BSD Terminals | **Ctrl+Shift+V** | **Ctrl + V** allein nicht einfügen. Ein mittlerer Klick fügt den zuletzt ausgewählten Text ein |
 
 Das Einfügen führt den Befehl nicht aus. Überprüfen Sie, ob die gesamte Zeile angekommen ist, und drücken Sie dann einmal **Enter**.
@@ -92,7 +92,7 @@ numb-form -root "H:\14. GWG"
 
 In PowerShell ersetzen doppelte Anführungszeichen `"..."` `$name` durch den Wert einer Variablen, und einzelne Anführungszeichen `'...'` halten den Text so, wie er ist. Ein Name mit einem `$`, wie ein Firmenname, gehört in einzelne Anführungszeichen. In `cmd.exe` funktionieren nur doppelte Anführungszeichen. In `zsh`, `bash` und `sh` behalten einzelne Zitate den Text so, wie er ist, und doppelte Zitate ersetzen `$name`.
 
-Um ein Programm auszuführen, dessen Pfad Leerzeichen hat, benötigt PowerShell `&` vor dem zitierten Pfad:
+Um ein Programm auszuführen, dessen Pfad Leerzeichen hat, benötigt PowerShell `&` vor dem angegebenen Pfad:
 
 ```
 & "$env:LOCALAPPDATA\Programs\numb-form\numb-form.exe" -version
@@ -106,4 +106,4 @@ Eingefügte Befehle sind keine Skripte, so dass die PowerShell * Ausführungsric
 
 ## SEE ALSO
 
-[die Schritt-für-Schritt-Anleitung](guide.md), [installierung](install.md), [das Referenzhandbuch](usage.md)
+[die Schritt-für-Schritt-Anleitung](guide.md), [installieren](install.md), [das Referenzhandbuch](usage.md)

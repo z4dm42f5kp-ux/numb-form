@@ -2,11 +2,11 @@
 
 > Traducción automática (Argos Translate) del [original en inglés](../containers.md). La versión en inglés es la que vale.
 
-La imagen contiene sólo los cuatro programas estáticos (numb-form, numb-commit, numb-date y numb-typo, cada uno con la base de datos de zona horaria construida en) y un paquete CA. No se utiliza imagen de base. Funciona como un usuario no privilegiado (UID 65532).
+La imagen contiene sólo los cuatro programas estáticos (numb-form, numb-commit, numb-date y numb-typo, cada uno con la base de datos de zona horaria construida en) y un paquete CA. No se utiliza imagen de base. Funciona como usuario no privilegiado (UID 65532).
 
 Se necesitan dos volúmenes:
 
-* `/data`: la carpeta *sobre* la carpeta de trabajo. En el modo directo predeterminado numb-form escribe las nuevas carpetas en él. En modo de revisión numb-form sólo lo lee, por lo que puede ser montado sólo lectura, y numb-commit más tarde escribe las carpetas aceptadas en él.
+* `/data`: la carpeta *sobre* la carpeta de trabajo. En el modo directo predeterminado numb-form escribe las nuevas carpetas en él. En modo de revisión numb-form sólo lo lee, por lo que se puede montar sólo lectura, y numb-commit escribe más adelante las carpetas aceptadas en él.
 * `/downloads`: registros y manifiestos (modo directo, vía `log_dir`) o la copia de revisión (modo de revisión).
 
 Con `confirm = each` (el predeterminado) cada documento debe ser confirmado, por lo que el contenedor se ejecuta de forma interactiva (`-it`). Un archivo de configuración se transmite con `-f`, por ejemplo desde un tercer volumen. En modo de revisión, ejecute numb-commit de la misma manera que corrió numb-form, con las mismas monturas, porque las rutas de contenedores de registros manifiestos.
@@ -21,7 +21,7 @@ Saque la imagen de liberación firmada:
 docker pull ghcr.io/z4dm42f5kp-ux/numb-form:latest && cosign verify ghcr.io/z4dm42f5kp-ux/numb-form:latest --certificate-identity-regexp '^https://github.com/z4dm42f5kp-ux/numb-form/\.github/workflows/release\.yml@refs/tags/v' --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
-O construirlo localmente desde un checkout (necesidades Ir y docker o podman):
+O construirlo localmente desde un checkout (necesita ir y docker o podman):
 
 ```
 git clone --depth 1 https://github.com/z4dm42f5kp-ux/numb-form.git && cd numb-form && container/build.sh numb-form:local
@@ -51,7 +51,7 @@ mkdir -p "$HOME/Downloads/numb-form-logs" && podman run --rm -it --userns=keep-i
 
 ## Modo de revisión en un contenedor
 
-Montar la carpeta de trabajo solo para ejecutar, leer-escribir para el commit, y pasar `mode = review` en un archivo de configuración. **Unix-like** (Linux, macOS, BSD), en Terminal:
+Montar la carpeta de trabajo sólo para ejecutar, leer-escribir para el commit, y pasar `mode = review` en un archivo de configuración. **Unix-like** (Linux, macOS, BSD), en Terminal:
 
 ```
 mkdir -p "$HOME/Downloads" && printf 'mode = review\n' > "$HOME/Downloads/review.conf" && docker run --rm -it --user "$(id -u):$(id -g)" --read-only --cap-drop ALL --security-opt no-new-privileges -e TZ=Europe/Berlin -v "$PWD:/data:ro" -v "$HOME/Downloads:/downloads" ghcr.io/z4dm42f5kp-ux/numb-form:latest -f /downloads/review.conf && docker run --rm -it --user "$(id -u):$(id -g)" --read-only --cap-drop ALL --security-opt no-new-privileges -v "$PWD:/data" -v "$HOME/Downloads:/downloads" --entrypoint /numb-commit ghcr.io/z4dm42f5kp-ux/numb-form:latest
@@ -77,7 +77,7 @@ Podman toma las mismas opciones más `--userns=keep-id` y `:Z`.
 kubectl apply -f k8s/pvc.yaml && kubectl apply -f k8s/numb-form-pod.yaml && kubectl wait --for=condition=Ready pod/numb-form --timeout=120s && kubectl attach -it numb-form && kubectl delete pod numb-form
 ```
 
-En modo de revisión, revise la copia en el volumen `numb-form-downloads`, y luego comprometa:
+En modo de revisión, revise la copia en el volumen `numb-form-downloads`, luego comprometa:
 
 ```
 kubectl apply -f k8s/numb-commit-pod.yaml && kubectl wait --for=condition=Ready pod/numb-commit --timeout=120s && kubectl attach -it numb-commit && kubectl delete pod numb-commit
@@ -87,7 +87,7 @@ Si el primer aviso fue impreso antes de adjuntar, presione Enter para verlo de n
 
 ## La cárcel de FreeBSD
 
-Docker no funciona en los BSD. En FreeBSD, el script `numb-form-jail` ejecuta los programas instalados en una cárcel, el propio contenedor de FreeBSD, que es parte del sistema base; no se necesita software de contenedor. La cárcel está vacía y sólo lectura excepto para dos carpetas: la carpeta actual como `/data` y su carpeta Downloads como `/downloads`. No tiene red, ejecuta el programa como usted, no como raíz, y se elimina con cada montaje cuando el programa termina, también después de Ctrl+C. Crear una cárcel necesita raíz, por lo que el script se inicia con `doas` (o `sudo`). El script viene en el archivo de liberación de FreeBSD, comprobado como los programas. Instalar los programas primero ([install.md](install.md)), luego instalar el script una vez, propiedad de root (en el brazo64, escriba `arm64` para `amd64`).
+Docker no funciona en los BSD. En FreeBSD, el script `numb-form-jail` ejecuta los programas instalados en una cárcel, el propio contenedor de FreeBSD, que es parte del sistema base; no se necesita software de contenedor. La cárcel está vacía y sólo lectura excepto para dos carpetas: la carpeta actual como `/data` y su carpeta Downloads como `/downloads`. No tiene red, ejecuta el programa como usted, no como raíz, y se elimina con cada montaje cuando el programa termina, también después de Ctrl+C. Crear una cárcel necesita root, por lo que el script se inicia con `doas` (o `sudo`). El script viene en el archivo de liberación de FreeBSD, comprobado como los programas. Instalar los programas primero ([install.md](install.md)), a continuación, instalar el script una vez, propiedad de root (en arm64, escriba `arm64` para `amd64`).
 
 **Unix-like** (FreeBSD), en Terminal:
 

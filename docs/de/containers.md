@@ -6,7 +6,7 @@ Das Bild enthält nur die vier statischen Programme (numb-form, numb-commit, num
 
 Es werden zwei Bände benötigt:
 
-* `/data`: der Ordner *über* dem Arbeitsordner. Im Standard-Direktmodus schreibt numb-form die neuen Ordner hinein. Im Überprüfungsmodus liest numb-form es nur, so dass es schreibgeschützt montiert werden kann, und numb-commit schreibt später die akzeptierten Ordner hinein.
+* `/data`: der Ordner *über* dem Arbeitsordner. Im Standard-Direktmodus schreibt numb-form die neuen Ordner hinein. Im Überprüfungsmodus numb-form liest es nur, so dass es schreibgeschützt montiert werden kann, und numb-commit schreibt später die akzeptierten Ordner hinein.
 * `/downloads`: Logs und Manifeste (direkter Modus, über `log_dir`) oder die Überprüfungskopie (Review-Modus).
 
 Mit `confirm = each` (Standard) muss jedes Dokument bestätigt werden, sodass der Container interaktiv läuft (`-it`). Eine Konfigurationsdatei wird mit `-f` übergeben, beispielsweise aus einem dritten Volume. Führen Sie im Überprüfungsmodus numb-commit auf die gleiche Weise aus, wie Sie numb-form mit den gleichen Halterungen ausgeführt haben, da das Manifest Containerpfade aufzeichnet.
@@ -21,7 +21,7 @@ Ziehen Sie das signierte Release-Bild:
 docker pull ghcr.io/z4dm42f5kp-ux/numb-form:latest && cosign verify ghcr.io/z4dm42f5kp-ux/numb-form:latest --certificate-identity-regexp '^https://github.com/z4dm42f5kp-ux/numb-form/\.github/workflows/release\.yml@refs/tags/v' --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
-Oder bauen Sie es lokal von einer Kasse (muss Go und Docker oder Podman):
+Oder bauen Sie es lokal von einer Kasse (braucht Go und Docker oder Podman):
 
 ```
 git clone --depth 1 https://github.com/z4dm42f5kp-ux/numb-form.git && cd numb-form && container/build.sh numb-form:local
@@ -51,7 +51,7 @@ mkdir -p "$HOME/Downloads/numb-form-logs" && podman run --rm -it --userns=keep-i
 
 ## Überprüfungsmodus in einem Container
 
-Mounten Sie den Arbeitsordner Read-only für den Lauf, Read-Write für den Commit und übergeben Sie `mode = review` in einer Konfigurationsdatei. **Unix-like** (Linux, macOS, BSD), im Terminal:
+Mounten Sie den Arbeitsordner read-only für den Lauf, read-write für den Commit und übergeben Sie `mode = review` in einer Konfigurationsdatei. **Unix-like** (Linux, macOS, BSD), im Terminal:
 
 ```
 mkdir -p "$HOME/Downloads" && printf 'mode = review\n' > "$HOME/Downloads/review.conf" && docker run --rm -it --user "$(id -u):$(id -g)" --read-only --cap-drop ALL --security-opt no-new-privileges -e TZ=Europe/Berlin -v "$PWD:/data:ro" -v "$HOME/Downloads:/downloads" ghcr.io/z4dm42f5kp-ux/numb-form:latest -f /downloads/review.conf && docker run --rm -it --user "$(id -u):$(id -g)" --read-only --cap-drop ALL --security-opt no-new-privileges -v "$PWD:/data" -v "$HOME/Downloads:/downloads" --entrypoint /numb-commit ghcr.io/z4dm42f5kp-ux/numb-form:latest

@@ -4,7 +4,7 @@
 
 ## Reporting a vulnerability
 
-Informe en privado en GitHub: abra la pestaña * Seguridad* del repositorio y seleccione *Informe una vulnerabilidad* (<https://github.com/z4dm42f5kp-ux/numb-form/security/advisories/new>). No abra una cuestión pública para una vulnerabilidad.
+Informe en privado en GitHub: abra la pestaña *Securidad* del repositorio y elija *Informe una vulnerabilidad* (<https://github.com/z4dm42f5kp-ux/numb-form/security/advisories/new>). No abra una cuestión pública para una vulnerabilidad.
 
 Mantenga el informe corto:
 
@@ -12,7 +12,7 @@ Mantenga el informe corto:
 * Cómo se puede explotar.
 * Un pequeño archivo, comando o prueba que lo muestra.
 
-Envía un problema por informe. Nunca adjuntar los datos del cliente: describir el problema con los nombres de maquillaje (`Foo GmbH`), y reemplazar los archivos reales con los pequeños hechos.
+Envía un problema por informe. Nunca adjuntar los datos del cliente: describir el problema con los nombres de maquillaje (`Foo GmbH`), y reemplazar los archivos reales con los pequeños.
 
 Los informes escritos por herramientas AI son bienvenidos sólo después de que una persona ha comprobado que cada hallazgo es real y es un problema de seguridad.
 
@@ -22,7 +22,7 @@ El proceso sigue el proyecto [Go's](https://go.dev/doc/security/policy).
 
 * El informe se reconoce en un plazo de 7 días.
 * Se fija, o se hace público, dentro de 90 días después de eso.
-* Cada vulnerabilidad confirmada recibe un asesor de seguridad GitHub y, si califica, un CVE. El reportero se acredita a menos que pidan no serlo.
+* Cada vulnerabilidad confirmada recibe un asesoramiento de seguridad GitHub y, si califica, un CVE. El reportero se acredita a menos que pidan no serlo.
 
 Cada informe se pone en una de las tres vías:
 
@@ -47,7 +47,7 @@ Los errores que no son problemas de seguridad van al formulario de informe de fa
 
 ## Codificación y auditorías seguras
 
-Las reglas del código siguen, la lista de verificación de revisión y la rutina de auditoría están en [.github/SECURE-CODING.md](../../.github/SECURE-CODING.md).
+Las reglas que sigue el código, la lista de verificación de revisión y la rutina de auditoría están en [.github/SECURE-CODING.md](../../.github/SECURE-CODING.md).
 
 ## Lo que prometen los programas
 
@@ -57,7 +57,7 @@ numb-form maneja documentos de cliente, por lo que las reglas de diseño son est
 * Con `mode = review`, la carpeta de trabajo real no está escrita en absoluto: todo el árbol es copiado a Downloads primero y cada cambio se hace en la copia.
 * **numb-commit** only adds new folders and files, and from a working copy also replaces the overview spreadsheet when numb-date added report dates; it never deletes, never overwrites anything else, and never copies the template, logs, lock files, or a new folder of a company the real folder already has. It first writes the full list of changes (`numb-commit-request.txt`) into the working copy and reviews it: every file's SHA-256, that the real folder did not change in the meantime, and that the spreadsheet only gains report dates. New folders are copied under a temporary name, verified with SHA-256 and renamed; the replaced spreadsheet is kept in the log folder.
 * numb-form y numb-commit abren la hoja de cálculo en `3. Übersichten` solo lectura y nunca la escriben. Su suma de comprobación SHA-256 se compara antes de la copia, después de la copia y al final de la carrera; una diferencia para la ejecución.
-* **numb-date** es el único programa que escribe la hoja de cálculo, y sólo `.xlsx` y `.xlsm`. Escribe solamente células vacías o libres de dígitos de la columna *Report created*, después de que el usuario acepte la lista de fechas. Las células se introducen en el XML de la hoja, mantienen su propio estilo y no tienen nuevo formato; cada otra parte del libro de trabajo es copiado byte para byte, y las células con fórmulas se quedan solas. Antes de escribir compara cada celda de cada hoja del nuevo libro de trabajo con el original: cualquier otra cosa que difiere lo detiene. SHA-256 guarda cada paso: el archivo todavía debe tener el chequesum que tenía cuando se leía, la copia temporal al lado debe coincidir con el nuevo libro de trabajo antes de que se renombra sobre el archivo, y el archivo debe coincidir después. El original se guarda en la carpeta de registro hasta que el usuario acepta el resultado leído de nuevo del disco; *undo* lo restaura, comprobado con SHA-256. Se niega a funcionar mientras Excel o LibreOffice tiene el archivo abierto. Las formas sólo se leen.
+* **numb-date** es el único programa que escribe la hoja de cálculo, y sólo `.xlsx` y `.xlsm`. Escribe solamente células vacías o libres de dígitos de la columna *Report created*, después de que el usuario acepte la lista de fechas. Las células se introducen en el XML de la hoja, mantienen su propio estilo y no tienen nuevo formato; cada otra parte del libro de trabajo es copiado byte para byte, y las células con fórmulas se quedan solas. Antes de escribir compara cada celda de cada hoja del nuevo libro de trabajo con el original: cualquier otra cosa que difiere lo detiene. SHA-256 guarda cada paso: el archivo todavía debe tener el chequesum que tenía cuando se leía, la copia temporal al lado debe coincidir con el nuevo libro de trabajo antes de que se renombra sobre el archivo, y el archivo debe coincidir después. El original se guarda en la carpeta de registro hasta que el usuario acepte el resultado leído de nuevo del disco; *undo* lo restaura, comprobado con SHA-256. Se niega a funcionar mientras Excel o LibreOffice tiene el archivo abierto. Las formas sólo se leen.
 * **numb-typo** escribe de la misma manera, a las celdas de la columna de nombre de la empresa solamente: corrige una ciudad o país descompuestos o cortados después de una coma ("..., Ciudad de Me" a "..., Ciudad de México") de una lista integrada de lugares, nunca el nombre antes de la primera coma o una forma legal, deja nombres de compañías que ya tienen una carpeta sola, y escribe sólo las correcciones que el usuario toma.
 * Los documentos no son reserializados. El XML solo se escanea para los offsets de byte y los valores se introducen en los bytes originales; todas las otras partes del `.docx` son copiadas por byte para byte. Después de cada llenado el resultado se analiza de nuevo y se compara con el párrafo de plantilla por párrafo. Los valores son compatibles con XML y no se admiten caracteres en XML. Se rechazan las plantillas con macros.
 * Nunca se añade ningún formato. Los valores se unen a la propia edición de texto de la etiqueta, o una copia de las propiedades existentes de esa carrera cuando la etiqueta es seguida por una pestaña.
@@ -67,10 +67,10 @@ numb-form maneja documentos de cliente, por lo que las reglas de diseño son est
 ## Configuración y formatos
 
 * El analizador de configuración rechaza claves desconocidas y valores inválidos.
-* Las claves que ensanchan lo que numb-form acepta (`legacy_formats`) se honran sólo en el archivo del sistema. En Unix ese archivo es ignorado a menos que pertenezca a root y no es obra de grupo u otros; en Windows vive bajo Archivos del programa.
+* Las claves que ensanchan lo que numb-form acepta (`legacy_formats`) se honran sólo en el archivo del sistema. En Unix ese archivo es ignorado a menos que pertenezca a root y no sea obra de grupo u otros; en Windows vive bajo Archivos del programa.
 * Los formatos binarios Legacy (.doc, .xls) están apagados por defecto. El lector de .xls (archivo completo y BIFF8) es el propio numb-form controla cada offset y cadena, y se fusiona continuamente.
-* .doc, .pages y .numbers son convertidos por software de oficina ya en el equipo (LibreOffice, Apache OpenOffice, Apple Pages o Numbers), con argumentos fijos; nombres de archivos se transmiten como argumentos, nunca como texto de script. Escribir .pages es experimental y apagado por defecto.
-* Se rechazan las plantillas con macros; se leen hojas de cálculo (.xlsm) macróficas para valores celulares solamente.
+* .doc, .pages y .numbers se convierten por software de oficina ya en el equipo (LibreOffice, Apache OpenOffice, Apple Pages o Numbers), con argumentos fijos; nombres de archivos se transmiten como argumentos, nunca como texto de script. Escribir .pages es experimental y apagado por defecto.
+* Se rechazan las plantillas con macros; se leen hojas de cálculo (.xlsm) macizas (sólo para valores celulares).
 
 ## Red
 
@@ -93,18 +93,18 @@ Una ejecución de formularios no hace conexiones de red. Los nombres de las empr
 | Componente | Verificación |
 | --- | --- |
 | Go toolchain in CI | el más nuevo estable Go, descargado por `actions/setup-go` de go.dev y comprobado contra el publicado SHA-256; un cheque diario propone una reconstrucción de la más reciente liberación cuando un nuevo Go arregla una vulnerabilidad en sus binarios |
-| Herramientas en el CI (estático, govulncheck, gosec) | versiones exactas, verificadas por `go run` contra la base de datos Go checksum, un registro de transparencia pública; un cheque diario propone nuevas versiones estables después de 14 días |
-| GitHub Actions | afinado a SHAs de compromiso completo; Dependabot revisa diariamente y propone actualizaciones estables después de una refrigeración de 14 días, actualizaciones de seguridad a la vez |
+| Ir herramientas en CI (estático, govulncheck, gosec) | versiones exactas, verificadas por `go run` contra la base de datos Go checksum, un registro de transparencia pública; un cheque diario propone nuevas versiones estables después de 14 días |
+| GitHub Actions | sujetado a SHAs de compromiso completo; Dependabot revisa diariamente y propone actualizaciones estables después de una refrigeración de 14 días, actualizaciones de seguridad a la vez |
 | Python tools in CI (zizmor, Argos Translate) | todos los paquetes conectados con SHA-256 (`--require-hashes`), ruedas solamente (`--only-binary :all:`), sin resolución de dependencia en el tiempo de instalación (`--no-deps`) |
 | Modelos Argos Translate | índice leído en un compromiso de pinned; el SHA-256 de cada modelo se fija en `.github/translate/models.sha256`, grabado en el primer uso y aplicado después |
 | Imagen de base de contenedores | ninguna: las imágenes se construyen `FROM scratch` |
-| Sistemas de prueba (imágenes de contenedores de las distribuciones Linux, las máquinas virtuales BSD) | imágenes fijadas por el digestión; un cheque diario propone nuevos digestos (actualizaciones de seguridad de las distribuciones) e informa nuevas versiones (`scripts/check-systems.sh`) |
+| Sistemas de prueba (imágenes de contenedores de las distribuciones Linux, las máquinas virtuales BSD) | imágenes fijadas por el digestión; un cheque diario propone nuevos digestións (actualizaciones de seguridad de las distribuciones) e informa versiones más recientes (`scripts/check-systems.sh`) |
 
 **Releases.** Los binarios de liberación son construidos por GitHub Actions de una etiqueta, con `-trimpath` y un timetamp fijo, por lo que son reproducibles. Un lanzamiento se publica sólo después de que el propietario lo apruebe en el entorno `release` (ver [.github/RELEASING.md](../../.github/RELEASING.md)). Cada versión tiene:
 
 * `SHA256SUMS` (formato GNU) y `SHA256` (formato BSD) sumas de comprobación;
 * `SHA256SUMS.sigstore.json`, una firma Sigstore sin llave de las sumas de comprobación, vinculada a la identidad del flujo de trabajo de liberación;
-* `SHA256SUMS.asc`, una firma PGP de las sumas de comprobación, una vez que el propietario ha establecido una llave de liberación (`.github/release-key.asc`);
+* `SHA256SUMS.asc`, firma PGP de las sumas de comprobación, una vez que el propietario haya establecido una llave de liberación (`.github/release-key.asc`);
 * SLSA build provenance attestations for every archive and binary (`gh attestation verify`);
 * a imagen de contenedor en ghcr.io, firmado con cosign y certificado.
 
@@ -112,7 +112,7 @@ Una ejecución de formularios no hace conexiones de red. Los nombres de las empr
 
 ## Gasoducto de pruebas de seguridad
 
-Cada solicitud de tirada, cada empuje a `main` o una sucursal de agente, y un horario nocturno funciona todo abajo; las solicitudes de tirado también ejecutan la revisión de la dependencia. Una versión publicada como parte de un hito debe haber pasado ci y seguridad en su propio compromiso:
+Cada solicitud de tirada, cada empuje a `main` o una rama de agente, y un horario nocturno funciona todo abajo; las solicitudes de tirado también ejecutan la revisión de la dependencia. Una versión publicada como parte de un hito debe haber pasado ci y seguridad en su propio compromiso:
 
 | Check | Herramienta |
 | --- | --- |
@@ -121,10 +121,10 @@ Cada solicitud de tirada, cada empuje a `main` o una sucursal de agente, y un ho
 | vulnerabilidades conocidas en código y en binarios construidos, para cada OS objetivo | Govulncheck |
 | Forro de seguridad, reportado a escaneo de código | Gosec |
 | Análisis semántico de Go y de los flujos de trabajo | CodeQL (`security-extended`, `security-and-quality`) |
-| Fuzzing de cada llenador de plantillas y escáner (docx, odt, rtf), cada lector de hoja de cálculo (xlsx, ods, csv, xls legado), el analizador de configuración, el lector de petición numb-commit, el matcher de nombre y el matcher de lugar | Ir fuzzing nativo, 2 minutos por objetivo en cada petición de tirada y empujar, 10 noches |
+| Fuzzing de cada llenador de plantillas y escáner (docx, odt, rtf), cada lector de hojas de cálculo (xlsx, ods, csv, xls legado), el analizador de configuración, el lector de petición numb-commit, el matcher de nombre y el matcher de lugar | Ir fuzzing nativo, 2 minutos por objetivo en cada solicitud de tirada y empujar, 10 noches |
 | Plantillas y hojas de cálculo escritas por LibreOffice real (odt, fodt, rtf, docx, doc, xls, ods, fods) | formatos de trabajo |
 | Seguridad del flujo de trabajo (inyección, credenciales, permisos, pins) | zizmor, pedantic |
-| Archivos de cliente o credenciales cometidas por error | historia escaneada |
+| Archivos de cliente o credenciales cometidas por error | exploración de historia |
 | Pruebas con el detector de carreras en Linux, macOS y Windows, con el más antiguo y nuevo Go | `go test -race` |
 | Pruebas sobre FreeBSD, OpenBSD y NetBSD | máquinas virtuales |
 | Container image construye y se niega a funcionar sin un terminal | Docker, podman |
@@ -136,8 +136,8 @@ Los flujos de trabajo comienzan sin permisos y conceden cada trabajo sólo lo qu
 
 ## Contenedores y Kubernetes
 
-La imagen contiene sólo los cuatro programas, un paquete CA y la base de datos de zona horaria, y funciona como UID 65532. Los comandos y manifiestos documentados utilizan un sistema de archivos raíz de sólo lectura, bajan todas las capacidades, prohiben la escalada de privilegios, montan la carpeta de trabajo sólo para numb-form, no montan ninguna cuenta de servicio y establecen un plazo.
+La imagen contiene sólo los cuatro programas, un paquete CA y la base de datos de zona horaria, y funciona como UID 65532. Los comandos y manifiestos documentados utilizan un sistema de archivos raíz de sólo lectura, bajan todas las capacidades, prohíben la escalada de privilegios, montan la carpeta de trabajo sólo para numb-form, no montan ninguna cuenta de servicio y establecen un plazo.
 
 ## Este repositorio es público
 
-Nunca comprometer documentos de clientes, hojas de cálculo, registros o carpetas de ejecución. `.gitignore` los excluye y CI los rechaza.
+Nunca comprometas documentos de clientes, hojas de cálculo, registros o carpetas de ejecución. `.gitignore` los excluye y CI los rechaza.

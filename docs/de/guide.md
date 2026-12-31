@@ -2,7 +2,7 @@
 
 > Maschinelle Übersetzung (Argos Translate) des [englischen Originals](../guide.md). Maßgeblich ist die englische Fassung.
 
-Dieser Leitfaden richtet sich an alle, die die Risikobeurteilungsformulare auf **Windows** ausfüllen (10, 11). Sie benötigen keine technischen Kenntnisse. Sie kopieren, fügen nur ein und drücken Enter. Auf **macOS, Linux oder BSD** installieren Sie mit [install.md](install.md); die Fragen und Antworten sind die gleichen, und Befehle, die mit `;` verbunden sind, werden dort mit `&&` verbunden.
+Dieser Leitfaden ist für alle, die die Risikobeurteilungsformulare auf **Windows** ausfüllen (10, 11). Sie benötigen keine technischen Kenntnisse. Sie kopieren, fügen nur ein und drücken Enter. Auf **macOS, Linux oder BSD** installieren Sie mit [install.md](install.md); die Fragen und Antworten sind die gleichen, und Befehle, die mit `;` verbunden sind, werden dort mit `&&` verbunden.
 
 ## Synopsis
 
@@ -13,11 +13,11 @@ Nachdem Sie diesen Leitfaden gelesen haben, werden Sie wissen:
 * Wie man numb-form im richtigen Ordner startet und wie man erkennt, dass es der richtige Ordner ist.
 * Was jede Frage bedeutet und was zu beantworten ist.
 * Wie man ein fertiges Formular überprüft.
-* Was tun, wenn eine Nachricht erscheint, die Sie nicht erwarten.
+* Was tun, wenn eine Nachricht erscheint, die Sie nicht erwarten?
 
 Bevor Sie diesen Leitfaden lesen, sollten Sie wissen:
 
-* Wo sich der Arbeitsordner Ihres Teams (GWG) befindet.
+* Wo der Arbeitsordner Ihres Teams (GWG) ist.
 * So öffnen Sie einen Ordner in File Explorer.
 
 Wenn Sie noch nie einen Befehl in ein Fenster eingefügt haben, lesen Sie zuerst [Terminals und Shells](shells.md).
@@ -75,7 +75,7 @@ Unternehmen, die bereits einen Ordner haben, werden übersprungen. Die Excel-Lis
 
 ## 1. Installieren Sie es (einmal)
 
-1. Öffnen Sie das Menü **Start**, geben Sie `PowerShell` ein und öffnen Sie **Windows PowerShell**. Ein blaues Fenster erscheint.
+1. Öffnen Sie das **Start** Menü, geben Sie `PowerShell` ein und öffnen Sie **Windows PowerShell**. Ein blaues Fenster erscheint.
 2. Kopieren Sie diese ganze Zeile, fügen Sie sie in das blaue Fenster ein (Rechtsklick-Pasten) und drücken Sie **Enter**:
 
    <!-- install:windows -->
@@ -95,7 +95,7 @@ Um numb-form später zu aktualisieren, siehe [Reinstall oder update](#reinstall-
 
 ## 2. Speichern Sie Ihren Namen und Ihre Sprache (einmal)
 
-Dein Name geht in das Feld *Person Processing the Form*. Öffnen Sie Windows PowerShell erneut und geben Sie mit Ihrem eigenen Namen ein:
+Ihr Name geht in das Feld *Person Processing the Form*. Öffnen Sie Windows PowerShell erneut und geben Sie mit Ihrem eigenen Namen ein:
 
 ```
 numb-form config set person "Erika Mustermann"
@@ -119,11 +119,11 @@ numb-form config set language de
 
 Es beantwortet zum Beispiel `Saved language = de`. Wenn Sie dies überspringen, fragt numb-form jedes Mal zuerst nach der Sprache.
 
-## 3. Formulare ausfüllen (jedes Mal)
+## 3. Füllen Sie die Formulare aus (jedes Mal)
 
 1. Öffnen Sie den Ordner **GWG** in File Explorer, dem Ordner, der `3. Übersichten` enthält.
-2. Klicken Sie einmal in die **addressleiste** oben im Fenster (wo der Ordnerpfad angezeigt wird), geben Sie `powershell` ein und drücken Sie **Enter**. Es öffnet sich ein blaues Fenster, das bereits im GWG-Ordner "in" ist.
-3. Überprüfen Sie, ob sich das Fenster im rechten Ordner befindet. Die Zeile, die Sie eingeben, endet mit dem Pfad von GWG und `>`, zum Beispiel `PS H:\GWG>`. Wenn ein anderer Ordner angezeigt wird, schließen Sie das Fenster und wiederholen Sie Schritt 2.
+2. Klicken Sie einmal in die **addressleiste** oben im Fenster (wo der Pfad des Ordners angezeigt wird), geben Sie `powershell` ein und drücken Sie **Enter**. Es öffnet sich ein blaues Fenster, das bereits im GWG-Ordner "in" ist.
+3. Überprüfen Sie, ob sich das Fenster im rechten Ordner befindet. Die Zeile, in die Sie eingeben, endet mit dem Pfad von GWG und `>`, zum Beispiel `PS H:\GWG>`. Wenn ein anderer Ordner angezeigt wird, schließen Sie das Fenster und wiederholen Sie Schritt 2.
 4. Geben Sie `numb-form` ein und drücken Sie **Enter**.
 
 numb-form fragt zuerst nach der Sprache, es sei denn, Sie haben eine in Schritt 2 gespeichert. Dann zeigt es, was es gefunden hat:
@@ -146,13 +146,13 @@ Jedes Unternehmen beginnt mit einer Zeile wie `[3/11] Foo GmbH  (Customer ID D10
 
 ![Die Fragen für ein Unternehmen: ein vorhandener Ordner wird übersprungen, ein ähnlicher Ordner wird nachgefragt, dann die Rechtsform, wenn der Name keine hat, die Adresse, die Vertreter und die Überprüfung des schriftlichen Formulars](../diagrams/company.svg)
 
-Die Rechtsform wird dem Firmennamen entnommen, ohne zu fragen. numb-form fragt Sie dann nach der Adresse und den Vertretern; es sucht online nichts nach. Um sie zu finden, geben Sie einem KI-Assistenten [ die AI prompt](ai-prompt.md) und den Namen des Unternehmens und überprüfen Sie die Antwort mit Ihren internen Quellen. *Commercial Registry Number* erhält immer den Satz "Keine kommerzielle Registrierungsnummer wurde online gefunden, konsultieren Sie interne Quellen für weitere Informationen"; um die Nummer stattdessen zu setzen, wählen Sie `e` (Bearbeitung) und Feld 4 am Ende.
+Die Rechtsform wird dem Firmennamen entnommen, ohne zu fragen. numb-form fragt Sie dann nach der Adresse und den Vertretern; es sucht online nichts nach. Um sie zu finden, geben Sie einem KI-Assistenten [ die AI prompt](ai-prompt.md) und den Namen des Unternehmens und überprüfen Sie die Antwort mit Ihren internen Quellen. *Commercial Registry Number* erhält immer den Satz "Keine kommerzielle Registrierungsnummer wurde online gefunden, konsultieren Sie interne Quellen für weitere Informationen"; um die Nummer stattdessen zu setzen, wählen Sie `e` (Bearbeiten) und Feld 4 am Ende.
 
 | numb-form fragt | Was es bedeutet | Was Sie normalerweise tun |
 | --- | --- | --- |
 | `Language / Idioma / Sprache:` und `1, 2, 3 [1]:` | Nur gefragt, ob Sie in Schritt 2 keine Sprache gespeichert haben | Typ `1` (Englisch), `2` (Español) oder `3` (Deutsch); Enter nimmt die in den Klammern gezeigte Sprache. Die nächsten Fragen erscheinen in dieser Sprache; die Antwortbuchstaben bleiben `a`, `e`, `r`, `y` und `n` |
 | `Full name of the person processing the form:` | Nur gefragt, ob Sie Schritt 2 übersprungen haben | Geben Sie Ihren Namen ein; Enter bei der nächsten Frage verwendet es für jedes Formular in diesem Lauf |
-| `Is the existing folder "Foo Gmbh" this company's folder? (...) [y/N]` | Ein Ordner mit einem sehr ähnlichen Namen existiert bereits | `y`, wenn es sich um dieselbe Firma handelt (es wird nichts erstellt), andernfalls Enter. Beginnen Sie mit `numb-form -y`, um `y` auf alle diese zu beantworten: Jeder wird als `already has a folder: … (similar name, -y)` angezeigt. |
+| `Is the existing folder "Foo Gmbh" this company's folder? (...) [y/N]` | Ein Ordner mit einem sehr ähnlichen Namen existiert bereits | `y`, wenn es sich um dieselbe Firma handelt (es wird nichts erstellt), andernfalls Enter. Beginnen Sie mit `numb-form -y`, um `y` auf alle diese zu beantworten: Jeder wird als `already has a folder: … (similar name, -y)` angezeigt |
 | `Legal form (the name has none; Enter = "No legal form was found…", '-' = blank):` | Gefragt nur, wenn der Firmenname keine Rechtsform hat wie `GmbH` oder `S.A.` | Geben Sie es ein; Enter allein schreibt "Keine Rechtsform wurde online gefunden ..."; `-` lässt es leer |
 | `Headquarters / Address (one line, Enter = "No address was found…", '-' = blank):` | Die Adresse des Unternehmens, aus Ihren eigenen Quellen | Geben Sie es ein oder fügen Sie es in eine Zeile ein; Enter allein schreibt "Keine Adresse wurde online gefunden ..."; `-` lässt es leer |
 | `Representatives (Enter = "No representatives were found…", '-' = blank):` | Die Leute, die für das Unternehmen unterschreiben können, schrieben `Full Name (Role 1, Role 2), Full Name (Role)` mit den Rollen in Englisch | Geben Sie sie ein oder fügen Sie sie ein; Enter allein schreibt "Keine Vertreter wurden online gefunden ..."; `-` lässt das Feld leer |
@@ -163,7 +163,7 @@ Am Ende zeigt numb-form eine Zusammenfassung, zum Beispiel `Done: 3 accepted, 8 
 Um das Ergebnis zu überprüfen:
 
 1. Zählen Sie die neuen Ordner in GWG. Es gibt eine für jedes akzeptierte Unternehmen.
-2. Öffnen Sie ein neues Formular in Word. Abschnitt A hat den Namen, die Rechtsform, den Registersatz, die Adresse, die Vertreter, das Datum von heute und Ihren Namen. Abschnitt B ist genau wie in der leeren Form.
+2. Öffnen Sie ein neues Formular in Word. Abschnitt A hat den Namen, die Rechtsform, den Registersatz, die Adresse, die Vertreter, das Datum des heutigen Tages und Ihren Namen. Abschnitt B ist genau wie in der leeren Form.
 3. Wenn etwas falsch ist, sagt das Protokoll (der Pfad nach `Log:`), was numb-form für jedes Unternehmen getan hat.
 
 **Warnung:** Bearbeiten Sie die Excel-Liste nicht, während numb-form ausgeführt wird. numb-form überprüft, ob die Liste am Ende unverändert ist und meldet sie, wenn sie sich geändert hat.
@@ -190,9 +190,9 @@ numb-form check-template "Appendix A - Risk Assesment.docx" "$env:USERPROFILE\De
 
 Es liest die Vorlage, ohne sie zu ändern, und speichert ein ausgefülltes Beispiel auf Ihrem Desktop. Öffnen Sie `sample.docx` und überprüfen Sie, ob sich die Werte an den richtigen Stellen befinden. Danach löschen.
 
-## 7. Füllen Sie die Berichtsdaten (nach numb-form) aus
+## 7. Füllen Sie die Berichtsdaten aus (nach numb-form)
 
-Die Excel-Liste hat eine Spalte wie * Report created AB *. `numb-date` füllt es für Sie. Geben Sie im gleichen PowerShell-Fenster in GWG ein:
+Die Excel-Liste hat eine Spalte wie *Report created AB *. `numb-date` füllt es für Sie. Geben Sie im gleichen PowerShell-Fenster in GWG ein:
 
 ```
 numb-date
@@ -242,13 +242,13 @@ Jedes Mal:
 3. Führen Sie numb-form und numb-date dort wie gewohnt.
 4. Geben Sie `numb-commit` ein und drücken Sie Enter.
 
-numb-commit fragt nach den beiden Ordnern (es sei denn, `commit_from` und `commit_to` sind gesetzt), vergleicht die Kopie mit `F:\14. GWG`, instruiert die Dateien in Downloads zu kopieren und schreibt **`numb-commit-request.txt`** in die Kopie: die Liste dessen, was genau hinzugefügt wird, mit dem Ordnerbaum davor und danach. Neue Ordner von Unternehmen, die `F:\14. GWG` bereits hat (z. B. als `D10629 Foo S.A.`), werden nicht kopiert und es wird keine vorhandene Datei überschrieben. Beantworten Sie `r`, damit numb-commit die Liste selbst überprüfen und korrigieren kann, oder `m`, um sie sich selbst anzusehen. Die Überprüfung endet mit einem Urteil:
+numb-commit fragt nach den beiden Ordnern (es sei denn, `commit_from` und `commit_to` sind gesetzt), vergleicht die Kopie mit `F:\14. GWG`, instruiert die Dateien in Downloads zu kopieren und schreibt **`numb-commit-request.txt`** in die Kopie: die Liste genau dessen, was sie hinzufügen wird, mit dem Ordnerbaum davor und danach. Neue Ordner von Unternehmen, die `F:\14. GWG` bereits hat (z. B. als `D10629 Foo S.A.`), werden nicht kopiert und es wird keine vorhandene Datei überschrieben. Beantworten Sie `r`, damit numb-commit die Liste selbst überprüfen und korrigieren kann, oder `m`, um sie sich selbst anzusehen. Die Überprüfung endet mit einem Urteil:
 
 * `Verdict: OK to commit.` Typ `y` zum Kopieren.
 * `Verdict: commit after checking the lines marked check.` Lesen Sie die Zeilen `check` (zum Beispiel ein Formular mit einer leeren Adresse), dann `y` oder Enter.
 * `Verdict: do not commit.` Nichts kann kopiert werden; die Zeilen mit der Markierung `FAIL` sagen, warum.
 
-Nur die neuen Unternehmensordner und die Berichtsdaten in der Excel-Liste werden kopiert. Die Vorlage, Protokolle und Office-Sperrdateien bleiben zurück, nichts auf dem Netzwerklaufwerk wird gelöscht und die alte Excel-Liste wird in Ihrem Protokollordner aufbewahrt. `numb-commit review` wiederholt die Prüfung jederzeit ohne Kopieren, beispielsweise auf einer Kopie, die ein Kollege erstellt hat. Das [numb-commit Manual](numb-commit.md) erklärt jede Nachricht.
+Nur die neuen Unternehmensordner und die Berichtsdaten in der Excel-Liste werden kopiert. Die Vorlage, Protokolle und Office-Sperrdateien bleiben zurück, nichts auf dem Netzwerklaufwerk wird gelöscht und die alte Excel-Liste wird in Ihrem Protokollordner aufbewahrt. `numb-commit review` wiederholt die Prüfung jederzeit ohne Kopieren, beispielsweise auf einer Kopie, die ein Kollege erstellt hat. Das [numb-commit-Handbuch](numb-commit.md) erklärt jede Nachricht.
 
 ## Möchten Sie lieber alles überprüfen, bevor es in GWG landet?
 
@@ -272,7 +272,7 @@ Der einfache Weg: Öffnen Sie Windows PowerShell und geben Sie eine davon ein:
 | `numb-form update v0.1.1` | Genau diese Version (eine beliebige Nummer von der Releases-Seite) |
 | `numb-form rollback` | zurück zu der Version, die Sie vor dem letzten Update hatten; geben Sie sie erneut ein, um zurückzukehren |
 
-Es lädt die Version herunter, überprüft sie, ersetzt das Programm und druckt die neue Version, z. B. `Updated to numb-form v0.1.2 (stable)`. Ihre gespeicherten Einstellungen (Ihr Name, die Überschrift, der Modus) bleiben erhalten.
+Es lädt die Version herunter, prüft sie, ersetzt das Programm und druckt die neue Version, zum Beispiel `Updated to numb-form v0.1.2 (stable)`. Ihre gespeicherten Einstellungen (Ihr Name, die Überschrift, der Modus) bleiben erhalten.
 
 Versionen 0.1.1 und älter haben `numb-form update` nicht. Für diejenigen, oder wenn `numb-form update` keine Verbindung herstellen kann, verwenden Sie eine der beiden folgenden Zeilen. Geben Sie sie nicht ein: Öffnen Sie diese Seite in Ihrem Browser, klicken Sie auf das Kopiersymbol am rechten Rand des grauen Feldes und klicken Sie mit der rechten Maustaste auf das PowerShell-Fenster, um es einzufügen. Schließen Sie zuerst jedes numb-form-Fenster.
 
@@ -321,7 +321,7 @@ Geben Sie `numb-form man` ein, um alles im blauen Fenster zu lesen. Schlüssel f
 : numb-form sucht nach der Überschrift `Customer Name` und nimmt die Namen darunter. Die Nachricht listet die Überschriften auf, die sie gefunden hat. Wenn Ihre Liste eine andere Überschrift verwendet, z. B. `Firmenname`, speichern Sie sie einmal mit `numb-form config set header "Firmenname"`. Versionen 0.1.1 und älter suchen stattdessen nach `Company Name`; dort führen Sie `numb-form config set header "Customer Name"` einmal aus.
 
 **`Time limit of 30m0s reached`**
-: Ein Zeitlimit wurde mit `timeout` in den Einstellungen oder mit `-timeout` festgelegt; standardmäßig gibt es keines. Starten Sie es erneut; Unternehmen, die bereits fertig sind, werden übersprungen.
+: Ein Zeitlimit wurde mit `timeout` in den Einstellungen oder mit `-timeout` gesetzt; standardmäßig gibt es keines. Starten Sie es erneut; Unternehmen, die bereits fertig sind, werden übersprungen.
 
 **Version 0.1.0 startet nicht innerhalb von GWG**
 : Aktualisieren (siehe [Reinstall oder update](#reinstall-or-update)) oder `numb-form -root "H:\GWG"` verwenden.

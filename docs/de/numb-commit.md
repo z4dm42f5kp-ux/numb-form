@@ -20,7 +20,7 @@ numb-form und numb-date arbeiten auf einem Ordner auf Ihrem eigenen Computer ode
 
 Es gibt zwei Möglichkeiten zu arbeiten; numb-commit behandelt beide.
 
-**A Arbeitskopie** (empfohlen für ein Netzwerklaufwerk). Sie kopieren den echten Ordner, zum Beispiel `F:\14. GWG`, auf Ihren Computer, zum Beispiel `C:\Users\you\Downloads\14. GWG`, und führen numb-form und numb-date dort aus. Dann starten Sie numb-commit; es fragt nach den beiden Ordnern:
+**A Arbeitskopie** (empfohlen für ein Netzwerklaufwerk). Sie kopieren den echten Ordner, z. B. `F:\14. GWG`, auf Ihren Computer, z. B. `C:\Users\you\Downloads\14. GWG`, und führen dort numb-form und numb-date aus. Dann starten Sie numb-commit; es fragt nach den beiden Ordnern:
 
 ```
 Which directory should be committed (insert absolute path)?: C:\Users\you\Downloads\14. GWG
@@ -36,7 +36,7 @@ numb-form config set commit_to "F:\14. GWG"
 
 `-from` und `-to` beantworten sie für einen Lauf.
 
-**A review run** (`mode = review`). numb-form erstellt die Kopie selbst in `Downloads\numb-form-runs` und numb-commit kopiert die akzeptierten Ordner des neuesten Runs zurück in den echten Arbeitsordner. Es fügt nur neue Ordner hinzu, überschreibt oder löscht niemals etwas und lehnt Ordner ab, die zwischenzeitlich im echten Ordner erschienen sind. Jeder Ordner wird in einen temporären Namen kopiert, mit SHA-256 verifiziert und dann umbenannt. Dokumente, die während der Überprüfung bearbeitet wurden, werden aufgelistet, bevor Sie bestätigen. Danach bietet es an, die Überprüfungskopie zu löschen; die Protokolle werden beibehalten. numb-commit tut dies, wenn `mode = review` gesetzt ist oder Überprüfungsläufe warten, und weder `-from`, `-to`, `commit_from`, `commit_to` noch `review` nennen einen Ordner; `-run` tut es immer.
+**A review run** (`mode = review`). numb-form macht die Kopie selbst in `Downloads\numb-form-runs`, und numb-commit kopiert die akzeptierten Ordner des neuesten Runs zurück in den echten Arbeitsordner. Es fügt nur neue Ordner hinzu, überschreibt oder löscht niemals etwas und lehnt Ordner ab, die zwischenzeitlich im echten Ordner erschienen sind. Jeder Ordner wird in einen temporären Namen kopiert, mit SHA-256 verifiziert und dann umbenannt. Dokumente, die während der Überprüfung bearbeitet wurden, werden aufgelistet, bevor Sie bestätigen. Danach bietet es an, die Überprüfungskopie zu löschen; die Protokolle werden beibehalten. numb-commit tut dies, wenn `mode = review` gesetzt ist oder Überprüfungsläufe warten, und weder `-from`, `-to`, `commit_from`, `commit_to` noch `review` nennen einen Ordner; `-run` tut es immer.
 
 ## WHAT NUMB-COMMIT DOES WITH A WORKING COPY
 
@@ -49,7 +49,7 @@ numb-form config set commit_to "F:\14. GWG"
    Review [m]anually, or let numb-commit [r]eview and correct it until it is right?
    ```
 
-   `m`: numb-commit führt eigene Prüfungen durch (siehe REVIEW) und weigert sich, weiterzumachen, wenn einer fehlschlägt; Sie sehen sich die inszenierte Kopie und die Anfrage selbst an.
+   `m`: numb-commit führt eigene Prüfungen durch (siehe REVIEW) und weigert sich, fortzufahren, wenn einer fehlschlägt; Sie sehen sich die inszenierte Kopie und die Anforderung selbst an.
 
    `r`: numb-commit überprüft die Anfrage, korrigiert, was sie selbst kann, und überprüft erneut, Runde für Runde, bis die Überprüfung vergeht, etwas eine Person braucht oder fünf Runden vergangen sind.
 
@@ -76,7 +76,7 @@ Nichts im Ziel wird jemals gelöscht.
 
 ## FORMS MADE BY NUMB-FORM
 
-numb-commit sagt, welche Formen numb-form gemacht hat und seitdem niemand geändert hat. numb-form schreibt keine Markierung in die Dokumente. Es zeichnet die SHA-256-Prüfsumme jedes Formulars auf, das es in den `manifest.json` seines Laufs schreibt: in `Downloads/numb-form-runs` für einen Überprüfungslauf, im Protokollordner für einen direkten Lauf. numb-commit vergleicht die Prüfsumme jedes Formulars mit diesen Datensätzen. Ein Formblatt wird gekennzeichnet:
+numb-commit sagt, welche Formen numb-form gemacht hat und seitdem niemand geändert hat. numb-form schreibt keine Markierung in die Dokumente. Es zeichnet die SHA-256 Prüfsumme jedes Formulars auf, das es in den `manifest.json` seines Laufs schreibt: in `Downloads/numb-form-runs` für einen Überprüfungslauf, im Protokollordner für einen direkten Lauf. numb-commit vergleicht die Prüfsumme jedes Formulars mit diesen Aufzeichnungen. Ein Vordruck ist gekennzeichnet:
 
 * `made by numb-form, unchanged`, wenn ein Lauf seine Prüfsumme aufgezeichnet hat;
 * `a form edited after filling, made by hand or filled on another computer` ansonsten;
@@ -131,7 +131,7 @@ Die Bäume zeigen nur, was die Anforderung berührt; die letzte Zeile zählt die
 | Markierung | Bedeutung |
 | --- | --- |
 | `+` | neu: kopiert ins Ziel |
-| `~` | ersetzt: die Tabellenkalkulation mit neuen Berichtsdaten |
+| `~` | ersetzt: die Tabelle mit den neuen Berichtsdaten |
 | `≠` | unterscheidet sich in der Arbeitskopie; die Version des Ziels bleibt |
 | `=` | der Zielordner eines Unternehmens, dessen neuer Ordner nicht kopiert wird |
 
@@ -143,8 +143,8 @@ Bei der Überprüfung wird geprüft, ob
 
 * jede zu kopierende Datei hat die Prüfsumme in der Anforderung, in der gestaffelten Kopie und in der Arbeitskopie (seitdem wurde nichts mehr bearbeitet);
 * noch keine davon im Ziel vorhanden ist;
-* Die Tabelle des Ziels enthält immer noch die Prüfsumme in der Anforderung (in der Zwischenzeit hat sie niemand geändert);
-* Die Tabelle erhält nur Berichtsdaten: nur leere oder ziffernfreie Zellen der Spaltenänderung *Report created*, und jeder neue Wert sieht aus wie `DD-MM-YYYY`; die einzige andere zulässige Änderung ist die Korrektur einer falsch geschriebenen oder abgeschnittenen Stadt oder eines Landes nach einem Firmennamen (`Foo SAS, Bogta` zu `Foo SAS, Bogotá`), niemals der Name vor dem ersten Komma;
+* Die Tabelle des Ziels enthält immer noch die Prüfsumme in der Anforderung (in der Zwischenzeit hat niemand sie geändert);
+* Die Tabelle erhält nur Berichtsdaten: nur leere oder ziffernfreie Zellen der Spaltenänderung *Report created*, und jeder neue Wert sieht aus wie `DD-MM-YYYY`; die einzige andere erlaubte Änderung ist die Korrektur einer falsch geschriebenen oder abgeschnittenen Stadt oder eines Landes nach einem Firmennamen (`Foo SAS, Bogta` zu `Foo SAS, Bogotá`), niemals der Name vor dem ersten Komma;
 * jeder neue Ordner gehört zu einem Unternehmen in der Excel-Liste und verfügt über ein Formular zur Risikobewertung, dessen Abschnitt A dieses Unternehmen benennt und keine leere Zeile hat und das Ziel keinen ähnlichen Ordner dafür hat;
 * Nichts, was zurückbleiben muss (Vorlage, Protokolle, Sperrdateien) wird aufgeführt.
 
@@ -191,7 +191,7 @@ Es stoppt, ohne etwas anderes zu kopieren, zum Beispiel eine Tabellenkalkulation
 : Lesen Sie *Datei * nach dem System und den Konfigurationsdateien pro Benutzer.
 
 `-allow-non-tty`
-: Lesen Sie Antworten aus einer Pipe. Nur für automatisierte Tests.
+: Lesen Sie Antworten aus einer Pfeife. Nur für automatisierte Tests.
 
 `-version`
 : Drucken Sie die Version.
@@ -262,7 +262,7 @@ numb-commit review
 : Ein Kollege hat unterdessen die gleiche Datei erstellt. Mit `r` lässt numb-commit es aus; vergleichen Sie die beiden von Hand.
 
 **`spreadsheet cell … changed; only report dates and place corrections may change`**
-: Die Tabelle der Arbeitskopie wurde von Hand bearbeitet. numb-commit trägt nur Berichtsdaten von numb-date und Ortskorrekturen von numb-typo; andere Änderungen in der realen Tabellenkalkulation vornehmen.
+: Die Tabelle der Arbeitskopie wurde von Hand bearbeitet. numb-commit trägt nur Berichtsdaten von numb-date und Platzkorrekturen von numb-typo; andere Änderungen in der realen Tabellenkalkulation vornehmen.
 
 **`… is not a working folder: it has no template and "Übersicht" folder`**
 : Geben Sie den Ordner, der die Vorlage und den Übersichtsordner enthält, nicht einen Ordner darin.

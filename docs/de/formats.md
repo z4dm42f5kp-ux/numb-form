@@ -13,7 +13,7 @@ numb-form funktioniert mit jeder Office-Suite gleich. Es bearbeitet die gängige
 | `.fodt` | LibreOffice (flach XML) | direkt | `.fodt` |
 | `.rtf` | Jeder Textverarbeiter | direkt | `.rtf` |
 | `.pages` | Apple Pages | umgewandelt, dann gefüllt | `.docx` (siehe unten) |
-| `.doc` | Wort 97-2003 | Legacy: umgewandelt, dann gefüllt | `.docx` oder `.doc` mit `legacy_output = same` |
+| `.doc` | Wort 97-2003 | Altlast: umgewandelt, dann gefüllt | `.docx` oder `.doc` mit `legacy_output = same` |
 
 "Direkt" bedeutet, dass die Datei nie wieder von einem anderen Programm gespeichert wird: Werte werden in den eigenen Text des Labels eingefügt, und alles andere bleibt Byte für Byte, wie es war. Das Ergebnis wird nach jeder Füllung zurückgelesen und überprüft.
 
@@ -33,7 +33,7 @@ Die Tabelle wird nur gelesen, nie geschrieben.
 
 ## Konvertierte Formate
 
-`.doc`, `.pages` und `.numbers` werden bereits mit Software auf dem Computer konvertiert:
+`.doc`, `.pages` und `.numbers` werden mit Software bereits auf dem Computer konvertiert:
 
 * LibreOffice oder Apache OpenOffice, auf jedem System. numb-form sucht die üblichen Installationsorte; Setzen Sie `soffice = <path>`, wenn es sich an anderer Stelle befindet.
 * Unter macOS, Apple Pages und Numbers, wenn installiert (`pages_converter` und `numbers_converter`, Standard `auto`).
@@ -42,7 +42,7 @@ Die Konvertierung läuft in einem privaten temporären Ordner mit einem Wegwerf-
 
 ### Apple Pages
 
-Pages Dateien verwenden ein undokumentiertes Format. numb-form liest daher eine `.pages`-Vorlage, indem sie sie in das Word-Format konvertiert, füllt diese aus und speichert die ausgefüllten Formulare als `.docx`, die Pages öffnet. Überprüfen Sie das Layout des ersten ausgefüllten Formulars.
+Pages-Dateien verwenden ein undokumentiertes Format. numb-form liest daher eine `.pages`-Vorlage, indem sie sie in das Word-Format konvertiert, füllt diese aus und speichert die ausgefüllten Formulare als `.docx`, die Pages öffnet. Überprüfen Sie das Layout des ersten ausgefüllten Formulars.
 
 Auf macOS mit installiertem Pages speichert `pages_write = yes` die ausgefüllten Formulare als `.pages` durch Pages selbst. Dies ist **experimental**: Es wird getestet, aber standardmäßig deaktiviert, und jede Datei wird nach dem Speichern zurückkonvertiert und überprüft. Wenn Sie keine `.pages`-Dateien benötigen, lassen Sie sie aus.
 
@@ -62,4 +62,4 @@ Runs, die ein Legacy-Format verwenden, sind immer vollständig offline. Der `.xl
 * **LibreOffice** und **Apache OpenOffice**: `.odt` und `.ods` arbeiten direkt; so auch `.docx` und `.xlsx`.
 * **Proton Drive (Docs and Sheets)**: download the template as `.docx` and the overview as `.xlsx` into the working folder. This also works on systems without a desktop office suite, including the BSDs, from a web browser.
 * **Apple Pages und Numbers**: Verwenden Sie `.pages` und `.numbers` wie oben beschrieben, oder exportieren Sie nach `.docx` und `.xlsx` (File → Export To).
-* **Die BSDs**: LibreOffice ist als Paket verfügbar (`pkg install libreoffice`, `pkg_add libreoffice`, `pkgin install libreoffice`); Proton Docs in einem Browser benötigt keine Installation.
+* **Der BSDs**: LibreOffice ist als Paket verfügbar (`pkg install libreoffice`, `pkg_add libreoffice`, `pkgin install libreoffice`); Proton Docs in einem Browser benötigt keine Installation.

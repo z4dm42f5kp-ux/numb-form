@@ -33,7 +33,7 @@ Was sich nie geändert hat:
 * Name des Unternehmens selbst vor dem ersten Komma;
 * Rechtsformen (`S.A.`, `Ltda`, `LLC`), Zahlen und Wörter, die keine Orte sind;
 * eine Stelle, die bereits richtig ist; fehlende Akzente (`Bogota`) bleiben wie geschrieben;
-* die Namen von Unternehmen, die bereits einen Ordner haben: Umbenennung würde sie von ihrem Ordner und Formular trennen, so dass sie nur im Protokoll aufgeführt sind.
+* die Namen von Unternehmen, die bereits einen Ordner haben: Die Umbenennung würde sie von ihrem Ordner und Formular trennen, so dass sie nur im Protokoll aufgeführt sind.
 
 Die Liste der Orte umfasst die Länder in Spanisch, Englisch, Portugiesisch, Französisch und Deutsch sowie die wichtigsten Städte Lateinamerikas, Afrikas, des Golfs, Europas und Nordamerikas.
 
@@ -63,7 +63,7 @@ Nur die Zellen der Spalte Firmenname ändern sich, mit den gleichen Prüfungen w
 : Lesen Sie *Datei * nach dem System und den Konfigurationsdateien pro Benutzer.
 
 `-allow-non-tty`
-: Lesen Sie Antworten aus einer Pipe. Nur für automatisierte Tests.
+: Lesen Sie Antworten aus einer Pfeife. Nur für automatisierte Tests.
 
 `-version`
 : Drucken Sie die Version.

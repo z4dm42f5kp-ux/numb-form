@@ -76,7 +76,7 @@ Die Programme, die einen Schlüssel verwenden, sind in Klammern benannt: **form*
 : Name der Person, die das Formular bearbeitet; leer bedeutet einmal pro Durchlauf fragen.
 
 `language =`
-: Sprache der Fragen und Nachrichten von numb-form: `en` (Englisch), `es` (Spanisch) oder `de` (Deutsch). Leere bedeutet, am Anfang jedes Laufs zu fragen, mit der Sprache des Systems (`LC_ALL`, `LC_MESSAGES`, `LANG`, `LANGUAGE`) als Standard. Der in die Formulare geschriebene Text ist in jeder Sprache Englisch.
+: Sprache der Fragen und Nachrichten von numb-form: `en` (Englisch), `es` (Spanisch) oder `de` (Deutsch). Leere bedeutet, zu Beginn jedes Laufs zu fragen, mit der Sprache des Systems (`LC_ALL`, `LC_MESSAGES`, `LANG`, `LANGUAGE`) als Standard. Der in die Formulare geschriebene Text ist in jeder Sprache Englisch.
 
 `date_format = DD/MM/YYYY` [form]
 : Bewertungsdatum; Token `DD`, `MM`, `YYYY`, `YY`. numb-date schreibt immer `DD-MM-YYYY`.
@@ -128,7 +128,7 @@ Die Programme, die einen Schlüssel verwenden, sind in Klammern benannt: **form*
 : SYSTEMDATEI NUR: `.doc`-Vorlagen und `.xls`-Tabellen zulassen.
 
 `legacy_output = docx` | `same` [form]
-: Ausgefüllte Formulare aus einer `.doc`-Vorlage sind wieder `.docx` oder `.doc`.
+: Ausgefüllte Formulare aus einer `.doc`-Vorlage sind `.docx` oder wieder `.doc`.
 
 ## EXAMPLES
 

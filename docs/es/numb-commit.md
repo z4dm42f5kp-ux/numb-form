@@ -40,8 +40,8 @@ numb-form config set commit_to "F:\14. GWG"
 
 ## WHAT NUMB-COMMIT DOES WITH A WORKING COPY
 
-1. Se compara la copia de trabajo con el objetivo, archivo por archivo. Los archivos con el mismo tamaño y tiempo son los mismos; para los demás, el checksum SHA-256 decide.
-2. Copia exactamente los archivos que se comprometerán en una copia **staged** en su carpeta Downloads (`numb-commit staged copy <date> <time> <id>`), establecida como en el objetivo, verifica cada suma de comprobación, y los hace sólo lectura. Nada toca el objetivo todavía.
+1. Compara la copia de trabajo con el objetivo, archivo por archivo. Los archivos con el mismo tamaño y tiempo son los mismos; para los demás, el checksum SHA-256 decide.
+2. Copia exactamente los archivos que se comprometerán en una copia **staged** en su carpeta Downloads (`numb-commit staged copy <date> <time> <id>`), establecida como en el objetivo, comprueba cada suma de comprobación, y los hace solo lectura. Nada toca el objetivo todavía.
 3. It writes **`numb-commit-request.txt`** into the working copy and shows it: the list of changes and the target's folder tree before and after (see THE REQUEST FILE).
 4. Pregunta cómo revisar:
 
@@ -51,12 +51,12 @@ numb-form config set commit_to "F:\14. GWG"
 
    `m`: numb-commit ejecuta sus propios cheques (ver REVIEW) y se niega a continuar cuando uno falla; usted mira la copia escenificada y la solicitud usted mismo.
 
-   `r`: numb-commit revisa la solicitud, corrige lo que puede por sí mismo y vuelve a revisar, redondeada tras ronda, hasta que la revisión pase, algo necesita una persona, o cinco rondas han pasado.
+   `r`: numb-commit revisa la solicitud, corrige lo que puede por sí mismo y vuelve a revisar, redondo tras redondo, hasta que la revisión pase, algo necesita una persona, o cinco rondas han pasado.
 
 5. Pregunta `Copy this into F:\14. GWG now? [y/N]`. Sólo copias `y`.
 6. Copia los archivos escenificados en el objetivo, revisa cada suma de comprobación de nuevo, y marca la solicitud como se aplica.
 7. Revisa el objetivo una vez más: cada archivo debe estar allí con su chequesum.
-8. Se elimina la copia escenificada, también cuando responde no, cuando un cheque falla, cuando pulsa Ctrl+C o cuando cierra la ventana. Una copia escenificada izquierda por un numb-commit que fue asesinado (por ejemplo, por un corte de energía) se elimina por el siguiente numb-commit después de un día.
+8. It removes the staged copy, also when you answer no, when a check fails, when you press Ctrl+C or when you close the window. A staged copy left by a numb-commit that was killed (for example by a power cut) is removed by the next numb-commit after one day.
 
 Lo que se copia:
 
@@ -66,7 +66,7 @@ Lo que se copia:
 
 Lo que nunca se copia:
 
-* **A nueva carpeta de una empresa que el objetivo ya tiene.** En el objetivo, las carpetas de la empresa a menudo comienzan con el ID del cliente, por ejemplo `D10629 Foo S.A.`. Cuando la copia de trabajo carece de esa carpeta, numb-form hace una nueva `Foo S.A.` con sólo la evaluación de riesgo. numb-commit no lo copia cuando el objetivo tiene una carpeta que comienza con el ID de cliente de la compañía (de la lista Excel), o cuyo nombre después de un ID de cliente es el de la empresa, o que tiene el nombre de la empresa en otra ortografía (caso, acentos, puntuación). Si tal carpeta tiene más que el formulario de numb-form, la revisión le pide que copie esos archivos a mano.
+* **A nueva carpeta de una empresa que el objetivo ya tiene.** En el objetivo, las carpetas de la empresa a menudo comienzan con el ID del cliente, por ejemplo `D10629 Foo S.A.`. Cuando la copia de trabajo carece de esa carpeta, numb-form hace una nueva `Foo S.A.` con sólo la evaluación de riesgo. numb-commit no lo copia cuando el objetivo tiene una carpeta que comienza con el ID de cliente de la compañía (de la lista Excel), o cuyo nombre después de un ID de cliente es el de la empresa, o que tiene el nombre de la empresa en otra ortografía (caso, acentos, puntuación). Si tal carpeta tiene más que el formulario de numb-form, la revisión le pide que copiar esos archivos a mano.
 * **A archivo que existe en el objetivo con otro contenido**: numb-commit nunca sobrescribe un archivo excepto la hoja de cálculo. Los enumera como diferentes, así que vea lo que cambió en la copia de trabajo.
 * la plantilla (`Appendix A - Risk Assesment.docx`), incluso si cambió;
 * registros, carpetas `manifest.json`, `numb-form-runs` y el archivo de solicitud;
@@ -76,7 +76,7 @@ Nunca se elimina nada en el objetivo.
 
 ## FORMS MADE BY NUMB-FORM
 
-numb-commit tells which forms numb-form made and nobody changed since. numb-form writes no mark into the documents. It records the SHA-256 checksum of every form it writes in the `manifest.json` of its run: in `Downloads/numb-form-runs` for a review run, in the log folder for a direct run. numb-commit compares each form's checksum with those records. A form is labelled:
+numb-commit dice qué formas numb-form hechos y nadie cambió desde entonces. numb-form no escribe ninguna marca en los documentos. Registra la suma de comprobación SHA-256 de cada forma que escribe en el `manifest.json` de su ejecución: en `Downloads/numb-form-runs` para una ejecución de revisión, en la carpeta de registro para una ejecución directa. numb-commit compara el chequesum de cada formulario con esos registros. Se etiqueta un formulario:
 
 * `made by numb-form, unchanged` cuando una ejecución registró su suma de comprobación;
 * `a form edited after filling, made by hand or filled on another computer` de lo contrario;
@@ -130,8 +130,8 @@ Los árboles muestran sólo lo que la solicitud toca; la última línea cuenta l
 
 | Mark | Significado |
 | --- | --- |
-| `+` | nuevo: copiado en el objetivo |
-| `~` | reemplazado: la hoja de cálculo con sus nuevas fechas de informe |
+| `+` | nuevo: copiado en el blanco |
+| `~` | reemplazado: la hoja de cálculo con su nuevo informe |
 | `≠` | difiere en la copia de trabajo; la versión del objetivo permanece |
 | `=` | la carpeta del objetivo de una empresa cuya nueva carpeta no se copia |
 
@@ -143,19 +143,19 @@ La revisión verifica que:
 
 * cada archivo a copiar tiene la suma de comprobación en la solicitud, en la copia escalonada y en la copia de trabajo (nada se editó desde entonces);
 * ninguno de ellos existe todavía en el objetivo;
-* la hoja de cálculo del objetivo todavía tiene la suma de comprobación en la solicitud (nadie más lo cambió mientras tanto);
-* la hoja de cálculo sólo gana las fechas del informe: sólo celdas vacías o libres de dígitos del cambio de columna *Report created*, y cada nuevo valor se parece a `DD-MM-YYYY`; el único otro cambio permitido es la corrección de una ciudad o país de exclusión o corte después de un nombre de empresa (`Foo SAS, Bogta` a `Foo SAS, Bogotá`), nunca el nombre antes de la primera coma;
+* la hoja de cálculo del objetivo todavía tiene la suma de comprobación en la solicitud (nadie más la cambió mientras tanto);
+* la hoja de cálculo sólo gana fechas de informe: sólo celdas vacías o libres de dígitos del cambio de columna *Report created*, y cada nuevo valor parece `DD-MM-YYYY`; el único otro cambio permitido es la corrección de una ciudad o país de exclusión o corte después de un nombre de empresa (`Foo SAS, Bogta` a `Foo SAS, Bogotá`), nunca el nombre antes de la primera coma;
 * cada nueva carpeta pertenece a una empresa en la lista de Excel y tiene un formulario de evaluación de riesgos cuya sección A nombres que empresa y no tiene línea en blanco, y el objetivo no tiene carpeta similar para ella;
 * nada que debe permanecer detrás (templa, registros, archivos de bloqueo) está listado.
 
-Después de la solicitud se aplica, comprueba que cada archivo listado está en el objetivo con su suma de comprobación.
+Después de aplicar la solicitud, comprueba que cada archivo listado está en el objetivo con su suma de comprobación.
 
 Cada línea está marcada `ok`, `check` (mira antes de cometer) o `FAIL`, seguido del veredicto:
 
 | Vered | Significado |
 | --- | --- |
 | `OK to commit.` | Cada cheque pasó. |
-| `commit after checking the lines marked check.` | Nada está mal con los archivos, pero algo merece una mirada, por ejemplo una dirección en blanco. |
+| `commit after checking the lines marked check.` | Nada está mal con los archivos, pero algo merece un look, por ejemplo una dirección en blanco. |
 | `do not commit.` | Algo cambió o no pertenece; numb-commit se niega a copiar. |
 
 Con `r`, numb-commit corrige estos fallos por sí mismo y vuelve a revisar:
@@ -241,7 +241,7 @@ cd "$env:USERPROFILE\Downloads\14. GWG"; numb-form; if ($?) { numb-date }; if ($
 cd ~/Downloads/14.\ GWG && numb-form && numb-date && numb-commit
 ```
 
-Deje que numb-commit revise una solicitud, por ejemplo un colega preparado, sin copiar (todos los sistemas):
+Deje que numb-commit compruebe una solicitud, por ejemplo un colega preparado, sin copiar (todos los sistemas):
 
 ```
 numb-commit review
@@ -256,7 +256,7 @@ numb-commit review
 : Un archivo fue editado después de que fue escenificado. Con `r`, numb-commit lo vuelve a poner por sí mismo; con `m`, ejecute numb-commit de nuevo.
 
 **`… in the real folder changed after the request was made`**
-: Alguien más cambió la hoja de cálculo en la unidad de red. numb-commit no sobrescribe su trabajo. Copia la hoja de cálculo real en la copia de trabajo de nuevo, ejecutar numb-date allí, luego numb-commit.
+: Alguien más cambió la hoja de cálculo en la unidad de red. numb-commit no sobreescribirá su trabajo. Copia la hoja de cálculo real en la copia de trabajo de nuevo, ejecutar numb-date allí, luego numb-commit.
 
 **`… already exists in the real folder and is never overwritten`**
 : Un colega creó el mismo archivo mientras tanto. Con `r`, numb-commit lo deja fuera; compare los dos a mano.

@@ -29,7 +29,7 @@ Nur die aufgeführten Zellen ändern sich. Sie behalten ihren eigenen Zellstil b
 
 | numb-date fragt | Was du tust |
 | --- | --- |
-| `Is the folder "…" this company's folder? (...) [y/N]` | `y`, wenn es das gleiche Unternehmen ist, andernfalls Enter |
+| `Is the folder "…" this company's folder? (...) [y/N]` | `y`, wenn es sich um dieselbe Firma handelt, andernfalls Enter |
 | `Write these … date(s)? Nothing else in the spreadsheet changes. [a]ccept, [e]dit a date, [r]eject:` | `a` schreibt sie; `e` ändert ein Datum; `r` schreibt nichts |
 | `Number to change (1-…, Enter to go back):` | Nummer des Datums in der Liste |
 | `New date for … (DD-MM-YYYY, Enter = keep …, '-' = leave it out):` | Geben Sie das Datum ein, geben Sie ein, um es zu behalten, oder `-`, um dieses Unternehmen zu verlassen |
@@ -50,7 +50,7 @@ Nur die aufgeführten Zellen ändern sich. Sie behalten ihren eigenen Zellstil b
 : Lesen Sie *Datei * nach dem System und den Konfigurationsdateien pro Benutzer.
 
 `-allow-non-tty`
-: Lesen Sie Antworten aus einer Pipe. Nur für automatisierte Tests.
+: Lesen Sie Antworten aus einer Pfeife. Nur für automatisierte Tests.
 
 `-version`
 : Drucken Sie die Version.

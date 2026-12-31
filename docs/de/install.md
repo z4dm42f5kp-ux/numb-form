@@ -8,7 +8,7 @@ numb-form besteht aus vier statischen Programmen, `numb-form`, `numb-commit`, `n
 
 Es gibt zwei Möglichkeiten, sie zu installieren:
 
-* Laden Sie ein Release Binary herunter. Dies erfordert niemals Administratorrechte.
+* Laden Sie eine Release Binary herunter. Dies erfordert niemals Administratorrechte.
 * Erstellen Sie aus der Quelle mit Go 1.21 oder höher, mit oder ohne Administratorrechte.
 
 Jeder Befehl unten ist eine einzelne Zeile. Kopieren Sie es ganz. Es stoppt beim ersten Schritt, der fehlschlägt.
@@ -23,7 +23,7 @@ Archive heißen `numb-form_<os>_<arch>`, wobei *os* `linux`, `darwin` (macOS), `
 
 ### Linux
 
-Ein Befehl funktioniert auf jeder Distribution; er benötigt `curl`, `tar`, `gzip` und `sha256sum`.
+Ein Befehl funktioniert auf jeder Verteilung; er benötigt `curl`, `tar`, `gzip` und `sha256sum`.
 
 <!-- install:linux -->
 ```
@@ -163,7 +163,7 @@ echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.profile" && . "$HOME/.pro
 
 ### Walzkörper
 
-Nach jeder Änderung an `main` führt GitHub Actions die Tests durch, baut alle Archive neu auf und ersetzt die Dateien des rollenden Pre-Release (Release-Tag `edge`). Seine Archive sind checksummed, signiert und wie ein stabiles Release attestiert. `releases/latest` bedeutet immer das neueste stabile Release; der rollende Build wird nie als neuestes markiert. `numb-form update rolling` wechselt dazu, `numb-form update stable` zurück.
+Nach jeder Änderung an `main` führt GitHub Actions die Tests durch, baut alle Archive neu auf und ersetzt die Dateien des rollenden Pre-Release (Release-Tag `edge`). Seine Archive sind checksummed, signiert und beglaubigt wie ein stabiles Release. `releases/latest` bedeutet immer das neueste stabile Release; der rollende Build wird nie als neuestes markiert. `numb-form update rolling` wechselt dazu, `numb-form update stable` zurück.
 
 Der rollende Build ändert sich nach jeder Änderung in `main`, so dass seine Prüfsumme nicht auf diese Seite geschrieben werden kann. Seine Befehle überprüfen die heruntergeladene Datei mit der eigenen `SHA256SUMS` des rollenden Builds, die vor beschädigten Downloads schützt, aber nicht vor einer auf dem Server ersetzten Datei. Verwenden Sie stabile Releases für echte Arbeit. Unter Linux:
 
@@ -204,11 +204,11 @@ Firmennetzwerke senden oft jede Verbindung über einen Proxy, prüfen verschlüs
 | `github.com` | die Release-Seiten und Downloads |
 | `objects.githubusercontent.com`, `release-assets.githubusercontent.com` | die Dateien GitHub sendet einen Download an |
 
-Formulare ausfüllen, numb-commit, numb-date und numb-typo verwenden nie das Netzwerk. `numb-form update` lehnt jeden anderen Host ab.
+Formulare ausfüllen, numb-commit, numb-date und numb-typo nie das Netzwerk verwenden. `numb-form update` lehnt jeden anderen Host ab.
 
 ### Ein Proxy
 
-**Windows** (10, 11): Die Installationszeilen verwenden `Invoke-WebRequest`, das den Proxysatz in Windows verwendet. Wenn der Proxy nach Ihrer Windows-Anmeldung fragt, wird der Download mit `(407) Proxy Authentication Required` beendet. Fügen Sie dann diese Zeile zuerst im selben Fenster und die Installationszeile danach ein:
+**Windows** (10, 11): Die Installationszeilen verwenden `Invoke-WebRequest`, das den Proxy-Satz in Windows verwendet. Wenn der Proxy nach Ihrer Windows-Anmeldung fragt, wird der Download mit `(407) Proxy Authentication Required` beendet. Fügen Sie dann diese Zeile zuerst im selben Fenster und die Installationszeile danach ein:
 
 ```
 [Net.WebRequest]::DefaultWebProxy.Credentials = [Net.CredentialCache]::DefaultNetworkCredentials; if ($?) { 'OK, the proxy gets your Windows sign-in in this window' }
@@ -236,9 +236,9 @@ Einige Proxies entschlüsseln und verschlüsseln HTTPS mit einem Zertifikat des 
 
 Wenn die Computer GitHub überhaupt nicht erreichen können, lädt ein Administrator ein Release einmal herunter und legt es in einen freigegebenen Ordner:
 
-1. Laden Sie `numb-form_windows_amd64.zip` und `SHA256SUMS` des Releases von der [releases-Seite](https://github.com/z4dm42f5kp-ux/numb-form/releases) auf einen Computer herunter, der GitHub erreichen kann.
+1. Laden Sie `numb-form_windows_amd64.zip` und `SHA256SUMS` des Releases von der [-Seite](https://github.com/z4dm42f5kp-ux/numb-form/releases) auf einen Computer herunter, der GitHub erreichen kann.
 2. Vergleichen Sie die Prüfsumme des Archivs mit der Tabelle unter [Checksums](#checksums) oder überprüfen Sie sie wie in [Verifying, wer ein Release](#verifying-who-built-a-release) erstellt hat.
-3. Kopieren Sie beide Dateien in einen Ordner, den Benutzer lesen und nur Administratoren ändern können, z. B. `\\server\software\numb-form`.
+3. Kopieren Sie beide Dateien in einen Ordner, den Benutzer lesen können und nur Administratoren ändern können, beispielsweise `\\server\software\numb-form`.
 
 Jeder Benutzer installiert dann aus diesem Ordner, ohne Netzwerkzugriff auf GitHub. Ersetzen Sie `\\server\software\numb-form` durch den echten Ordner:
 
@@ -250,7 +250,7 @@ Es druckt die Version und `OK, open a new PowerShell window`. `CHECKSUM MISMATCH
 
 ## Bauen aus der Quelle
 
-Das Projekt hat keine Module von Drittanbietern: `go.mod` hat keine `require`-Linien und der Build lädt nichts als Go selbst herunter. Die Befehle unten bauen die gleiche stabile Freigabe wie die Binärdateien oben, von seinem Tag, mit Go 1.21 oder höher. Sie verwenden einen temporären Build-Cache, der danach gelöscht wird, legen `GOTOOLCHAIN=local` so fest, dass Go niemals eine andere Toolchain herunterlädt, und installieren in `~/.local/bin` (Windows: `%LOCALAPPDATA%\Programs\numb-form`). Ein Programm, das aus der Quelle erstellt wurde, druckt `dev` als Version, und `numb-form update` ersetzt es nicht.
+Das Projekt hat keine Module von Drittanbietern: `go.mod` hat keine `require`-Linien und der Build lädt nichts als Go selbst herunter. Die Befehle unten bauen die gleiche stabile Freigabe wie die Binärdateien oben, von seinem Tag, mit Go 1.21 oder höher. Sie verwenden einen temporären Build-Cache, der danach gelöscht wird, setzen `GOTOOLCHAIN=local` so ein, dass Go niemals eine andere Toolchain herunterlädt, und installieren in `~/.local/bin` (Windows: `%LOCALAPPDATA%\Programs\numb-form`). Ein Programm, das aus der Quelle erstellt wurde, druckt `dev` als Version, und `numb-form update` ersetzt es nicht.
 
 1. Installieren Sie Go und git, mit oder ohne Administratorrechte (unten).
 2. Führen Sie den Build-Befehl Ihres Systems aus.
@@ -278,7 +278,7 @@ Das Projekt hat keine Module von Drittanbietern: `go.mod` hat keine `require`-Li
 | Windows PowerShell 5.1 | `winget install --id GoLang.Go -e; if ($?) { winget install --id Git.Git -e }` |
 <!-- /install:go-packages -->
 
-Auf NetBSD installiert pkgsrc Gehen Sie in einen versionierten Ordner wie `/usr/pkg/go126/bin`; Der Tabelleneintrag fügt den neuesten zu `PATH` hinzu. Wenn das installierte Go älter als 1,21 ist, stoppt der Build mit einem Fehler; installieren Sie ein neueres Go.
+Auf NetBSD installiert pkgsrc Gehen Sie in einen versionierten Ordner wie `/usr/pkg/go126/bin`; der Tabelleneintrag fügt den neuesten zu `PATH` hinzu. Wenn das installierte Go älter als 1,21 ist, stoppt der Build mit einem Fehler; installieren Sie ein neueres Go.
 
 ### Gehen Sie ohne Administratorrechte
 
@@ -306,7 +306,7 @@ Verwenden Sie auf den BSDs die Binärversion, wenn Sie keine Administratorrechte
 
 ### Build und Installation
 
-Linux, macOS und die BSDs:
+Linux, macOS und BSDs:
 
 <!-- install:source-unix -->
 ```

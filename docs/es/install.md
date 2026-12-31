@@ -79,7 +79,7 @@ Los binarios no son notarizados por Apple; el paso `xattr` elimina la bandera de
 
 ### Windows 10 y 11
 
-Los comandos de ambos proyectiles siguen. Use el que coincida con la ventana que tiene abierto: Windows PowerShell (azul, rápido `PS C:\>`) o Command Prompt (negro, rápido `C:\>`). Se instalan en `%LOCALAPPDATA%\Programs\numb-form` y se la añaden a su propio `PATH`; no se necesitan derechos de administrador.
+Los comandos de ambos proyectiles siguen. Utilice el que coincida con la ventana que tiene abierto: Windows PowerShell (azul, rápido `PS C:\>`) o Command Prompt (negro, rápido `C:\>`). Se instalan en `%LOCALAPPDATA%\Programs\numb-form` y se añaden a su propio `PATH`; no se necesitan derechos de administrador.
 
 Windows PowerShell 5.1 no tiene `&&`. Por lo tanto, los comandos PowerShell se detienen en el primer error con `$ErrorActionPreference = 'Stop'`, que tiene el mismo efecto.
 
@@ -165,15 +165,15 @@ echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.profile" && . "$HOME/.pro
 
 Después de cada cambio a `main`, GitHub Actions ejecuta las pruebas, reconstruye todos los archivos y reemplaza los archivos de la versión preliminar (marca de liberación `edge`). Sus archivos son verificados, firmados y certificados como una versión estable. `releases/latest` siempre significa la nueva versión estable; la construcción rodante nunca se marca más reciente. `numb-form update rolling` cambia a él, `numb-form update stable` de vuelta.
 
-La construcción de rodaje cambia después de cada cambio a `main`, por lo que su suma de comprobación no se puede escribir en esta página. Sus comandos comprueban el archivo descargado contra el propio `SHA256SUMS` de la construcción enrollada, que protege contra las descargas dañadas pero no contra un archivo reemplazado en el servidor. Utilice versiones estables para el trabajo real. En Linux:
+La construcción de rollos cambia después de cada cambio a `main`, por lo que su suma de comprobación no se puede escribir en esta página. Sus comandos comprueban el archivo descargado contra el `SHA256SUMS` propio de la construcción enrollada, que protege contra descargas dañadas pero no contra un archivo reemplazado en el servidor. Utilice versiones estables para el trabajo real. En Linux:
 
 ```
 cd "$(mktemp -d)" && curl -fLO https://github.com/z4dm42f5kp-ux/numb-form/releases/download/edge/numb-form_linux_amd64.tar.gz && curl -fLO https://github.com/z4dm42f5kp-ux/numb-form/releases/download/edge/SHA256SUMS && grep ' numb-form_linux_amd64.tar.gz$' SHA256SUMS | sha256sum -c - && tar -xzf numb-form_linux_amd64.tar.gz && mkdir -p "$HOME/.local/bin" && install -m 0755 numb-form numb-commit numb-date numb-typo "$HOME/.local/bin/" && cd / && rm -rf "$OLDPWD" && numb-form -version
 ```
 
-Ejecutar un comando de instalación de nuevo es también cómo reinstalar: sobrescribe los programas y deja la configuración sola. `numb-form -version` muestra `rolling-<commit>` para una construcción rodante (`edge-<commit>` para los más antiguos).
+Ejecutar un comando de instalación de nuevo es también cómo reinstalar: sobrescribe los programas y deja la configuración sola. `numb-form -version` muestra `rolling-<commit>` para un montaje enrollado (`edge-<commit>` para los más antiguos).
 
-### Verificar quién construyó una liberación
+### Verificador que construyó una liberación
 
 Checksums prueba que la descarga está intacta. Para probar que fue construido por el flujo de trabajo de liberación de este repositorio, compruebe el certificado de procedencia de construcción con el GitHub CLI:
 
@@ -181,13 +181,13 @@ Checksums prueba que la descarga está intacta. Para probar que fue construido p
 gh attestation verify numb-form_linux_amd64.tar.gz --repo z4dm42f5kp-ux/numb-form
 ```
 
-o la firma Sigstore del archivo checksum con cosign:
+o la firma Sigstore del archivo de suma de comprobación con cosign:
 
 ```
 cosign verify-blob --bundle SHA256SUMS.sigstore.json --certificate-identity-regexp '^https://github.com/z4dm42f5kp-ux/numb-form/\.github/workflows/release\.yml@refs/tags/v' --certificate-oidc-issuer https://token.actions.githubusercontent.com SHA256SUMS
 ```
 
-Una versión también puede tener `SHA256SUMS.asc`, una firma PGP del archivo de suma de comprobación, para sistemas que tienen GnuPG pero no cosign. Se hace sólo una vez que el propietario ha establecido una llave de liberación; su clave pública es `.github/release-key.asc` en el repositorio. Compruébalo con GnuPG, en la carpeta con las descargas:
+Una versión también puede tener `SHA256SUMS.asc`, una firma PGP del archivo de suma de comprobación, para sistemas que tienen GnuPG pero no cosign. Se hace sólo una vez que el propietario ha establecido una clave de liberación; su clave pública es `.github/release-key.asc` en el repositorio. Compruébalo con GnuPG, en la carpeta con las descargas:
 
 ```
 curl -fLO https://raw.githubusercontent.com/z4dm42f5kp-ux/numb-form/main/.github/release-key.asc && gpg --import release-key.asc && gpg --verify SHA256SUMS.asc SHA256SUMS
@@ -208,7 +208,7 @@ Las formas de relleno, numb-commit, numb-date y numb-typo nunca utilizan la red.
 
 ### Un proxy
 
-**Windows** (10, 11): las líneas de instalación utilizan `Invoke-WebRequest`, que utiliza el sistema proxy en Windows. Si el proxy pide su registro de Windows, la descarga se detiene con `(407) Proxy Authentication Required`. Luego pega esta línea primero, en la misma ventana, y la línea de instalación después de ella:
+**Windows** (10, 11): las líneas de instalación utilizan `Invoke-WebRequest`, que utiliza el conjunto proxy en Windows. Si el proxy pide su registro de Windows, la descarga se detiene con `(407) Proxy Authentication Required`. Luego pega esta línea primero, en la misma ventana, y la línea de instalación después de ella:
 
 ```
 [Net.WebRequest]::DefaultWebProxy.Credentials = [Net.CredentialCache]::DefaultNetworkCredentials; if ($?) { 'OK, the proxy gets your Windows sign-in in this window' }
@@ -230,17 +230,17 @@ export HTTPS_PROXY=http://proxy.example.com:8080 && numb-form update stable
 
 ### Inspección de conexiones
 
-Algunos proxies descifran y reencriptan HTTPS con un certificado de la empresa. numb-form confía en él cuando la compañía lo ha instalado en el equipo: en Windows y macOS numb-form utiliza los certificados del sistema, y en Linux y BSD el archivo de certificado del sistema (`SSL_CERT_FILE` nombra otro). Las sumas de comprobación todavía protegen la descarga: un archivo cambiado en su forma no coincide y no se instala.
+Algunos proxies descifran y reencriptan HTTPS con un certificado de la empresa. numb-form confía en él cuando la compañía lo haya instalado en el equipo: en Windows y macOS numb-form utiliza los certificados del sistema, y en Linux y BSD el archivo de certificado del sistema (`SSL_CERT_FILE` nombra otro). Las sumas de comprobación todavía protegen la descarga: un archivo cambiado en su forma no coincide y no se instala.
 
 ### Instalación desde una carpeta compartida
 
-Cuando los ordenadores no pueden llegar a GitHub en absoluto, un administrador descarga una vez y lo pone en una carpeta compartida:
+Cuando los ordenadores no pueden llegar a GitHub en absoluto, un administrador descarga un lanzamiento una vez y lo pone en una carpeta compartida:
 
 1. Descargar `numb-form_windows_amd64.zip` y `SHA256SUMS` de la versión desde la página [releases](https://github.com/z4dm42f5kp-ux/numb-form/releases) en un equipo que puede llegar a GitHub.
 2. Compare the checksum of the archive with the table under [Checksums](#checksums), or verify it as in [Verifying who built a release](#verifying-who-built-a-release).
 3. Copia ambos archivos en una carpeta que los usuarios pueden leer y sólo los administradores pueden cambiar, por ejemplo `\\server\software\numb-form`.
 
-Cada usuario entonces se instala desde esa carpeta, sin acceso de red a GitHub. Reemplazar `\\server\software\numb-form` con la carpeta real:
+Cada usuario entonces instala desde esa carpeta, sin acceso a la red a GitHub. Reemplazar `\\server\software\numb-form` con la carpeta real:
 
 ```
 & { $ErrorActionPreference = 'Stop'; $s = '\\server\software\numb-form'; $z = 'numb-form_windows_amd64.zip'; $d = Join-Path $env:LOCALAPPDATA 'Programs\numb-form'; New-Item -ItemType Directory -Force $d | Out-Null; Push-Location $d; try { Copy-Item (Join-Path $s $z) $z; $h = (Get-FileHash $z -Algorithm SHA256).Hash.ToLower(); if (-not (Select-String -Path (Join-Path $s 'SHA256SUMS') -SimpleMatch "$h  $z" -Quiet)) { throw 'CHECKSUM MISMATCH' }; Expand-Archive -Force $z -DestinationPath $d } finally { Remove-Item -ErrorAction SilentlyContinue $z; Pop-Location }; $p = [Environment]::GetEnvironmentVariable('Path', 'User'); if (-not $p) { $p = '' }; if (($p -split ';') -notcontains $d) { [Environment]::SetEnvironmentVariable('Path', ($p.TrimEnd(';') + ';' + $d).TrimStart(';'), 'User') }; & (Join-Path $d 'numb-form.exe') -version; 'OK, open a new PowerShell window' }
@@ -278,7 +278,7 @@ El proyecto no tiene módulos de terceros: `go.mod` no tiene líneas `require` y
 | Windows PowerShell 5.1 | `winget install --id GoLang.Go -e; if ($?) { winget install --id Git.Git -e }` |
 <!-- /install:go-packages -->
 
-En NetBSD, pkgsrc instala Vaya en una carpeta versionada como `/usr/pkg/go126/bin`; la entrada de la tabla añade la más reciente a `PATH`. Si el Go instalado es mayor de 1.21, la construcción se detiene con un error; instalar un nuevo Go.
+En NetBSD, pkgsrc instala Vaya en una carpeta versionada como `/usr/pkg/go126/bin`; la entrada de la tabla añade la más reciente a `PATH`. Si el Go instalado es mayor de 1.21, la construcción se detiene con un error; instale un nuevo Go.
 
 ### Ir sin derechos de administrador
 
@@ -340,11 +340,11 @@ Windows PowerShell (sin git needed):
 
 ## Programas informáticos de oficina
 
-numb-form edita .docx, .odt, .fodt y .rtf plantillas en sí. .doc, .pages y .numbers archivos necesitan LibreOffice, Apache OpenOffice o Apple Pages/Numbers en el mismo equipo; vea [formats.md](formats.md).
+numb-form edita plantillas .docx, .odt, .fodt y .rtf. .doc, .pages y .numbers los archivos necesitan LibreOffice, Apache OpenOffice o Apple Pages/Numbers en el mismo equipo; vea [formats.md](formats.md).
 
 ## Containers
 
-Ver [containers.md](containers.md) para Docker, Podman (sin raíces, sin derechos de administrador) y Kubernetes.
+Véase [containers.md](containers.md) para Docker, Podman (sin raíces, sin derechos de administrador) y Kubernetes.
 
 ## Después de instalar
 

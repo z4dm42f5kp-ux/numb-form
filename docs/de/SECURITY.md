@@ -6,7 +6,7 @@
 
 Melden Sie es privat auf GitHub: Öffnen Sie die Registerkarte *Security* des Repositorys und wählen Sie *Report a vulnerability* (<https://github.com/z4dm42f5kp-ux/numb-form/security/advisories/new>). Öffnen Sie kein öffentliches Problem für eine Schwachstelle.
 
-Den Bericht kurz halten:
+Halten Sie den Bericht kurz:
 
 * Was das Problem ist und welches Programm und welche Version (`numb-form -version`) es hat.
 * Wie es ausgenutzt werden kann.
@@ -14,7 +14,7 @@ Den Bericht kurz halten:
 
 Senden Sie ein Problem pro Bericht. Fügen Sie niemals Kundendaten an: Beschreiben Sie das Problem mit erfundenen Namen (`Foo GmbH`) und ersetzen Sie echte Dateien durch kleine erfundene.
 
-Berichte, die von KI-Tools geschrieben wurden, sind nur willkommen, nachdem eine Person überprüft hat, dass jeder Befund real ist und ein Sicherheitsproblem darstellt.
+Berichte, die von KI-Tools geschrieben wurden, sind nur dann willkommen, wenn eine Person überprüft hat, dass jeder Befund real ist und ein Sicherheitsproblem darstellt.
 
 ## Was als nächstes passiert
 
@@ -22,7 +22,7 @@ Der Prozess folgt dem [Go-Projekt ](https://go.dev/doc/security/policy).
 
 * Der Bericht wird innerhalb von 7 Tagen bestätigt.
 * Es wird innerhalb von 90 Tagen danach behoben oder veröffentlicht.
-* Jede bestätigte Schwachstelle erhält eine GitHub-Sicherheitsempfehlung und, wenn sie qualifiziert ist, eine CVE. Der Reporter wird gutgeschrieben, es sei denn, er bittet darum, es nicht zu sein.
+* Jede bestätigte Sicherheitslücke erhält eine GitHub-Sicherheitsempfehlung und, wenn sie qualifiziert ist, eine CVE. Der Reporter wird gutgeschrieben, es sei denn, er bittet darum, es nicht zu sein.
 
 Jeder Bericht wird auf eine von drei Spuren gesetzt:
 
@@ -30,7 +30,7 @@ Jeder Bericht wird auf eine von drei Spuren gesetzt:
 | --- | --- | --- |
 | **URGENT** | ausgenutzt oder Kundendaten können ohne Aktion der Person, die das Programm ausführt, auslaufen oder zerstört werden | privat, sofort als Patch-Release veröffentlicht |
 | **PRIVATE** | Ausnutzbar mit einer handgefertigten Datei oder Download, aber braucht die Person, um es zu verwenden | privat, veröffentlicht als Patch-Release |
-| **PUBLIC** | schwer auszubeuten oder zu härten | in einem öffentlichen Pull Request, im nächsten Release |
+| **PUBLIC** | schwer auszunutzen oder zu verhärten | in einem öffentlichen Pull Request, im nächsten Release |
 
 Nur das neueste Release wird unterstützt. Update ist `numb-form update`.
 
@@ -54,7 +54,7 @@ Die Regeln, denen der Code folgt, die Überprüfungs-Checkliste und die Audit-Ro
 numb-form verarbeitet Kundendokumente, daher sind die Designregeln streng.
 
 * **numb-form** only ever adds: a new folder per new company, with one filled form in it. It never changes or deletes an existing file or folder, and it removes only folders it created itself in the same run (on rejection or error).
-* Bei `mode = review` wird der eigentliche Arbeitsordner überhaupt nicht geschrieben: Der gesamte Baum wird zuerst in Downloads kopiert und jede Änderung wird in der Kopie vorgenommen.
+* Mit `mode = review` wird der eigentliche Arbeitsordner überhaupt nicht geschrieben: Der gesamte Baum wird zuerst in Downloads kopiert und jede Änderung wird in der Kopie vorgenommen.
 * **numb-commit** only adds new folders and files, and from a working copy also replaces the overview spreadsheet when numb-date added report dates; it never deletes, never overwrites anything else, and never copies the template, logs, lock files, or a new folder of a company the real folder already has. It first writes the full list of changes (`numb-commit-request.txt`) into the working copy and reviews it: every file's SHA-256, that the real folder did not change in the meantime, and that the spreadsheet only gains report dates. New folders are copied under a temporary name, verified with SHA-256 and renamed; the replaced spreadsheet is kept in the log folder.
 * numb-form und numb-commit öffnen die Tabelle in `3. Übersichten` schreibgeschützt und schreiben sie niemals. Seine SHA-256 Prüfsumme wird vor der Kopie, nach der Kopie und am Ende des Laufs verglichen; eine Differenz stoppt den Lauf.
 * **numb-date** ist das einzige Programm, das die Tabellenkalkulation schreibt, und nur `.xlsx` und `.xlsm`. Es schreibt nur leere oder ziffernfreie Zellen der Spalte *Report created*, nachdem der Benutzer der Liste der Daten zugestimmt hat. Die Zellen werden in das XML des Blattes gespleißt, behalten ihren eigenen Stil bei und erhalten keine neue Formatierung; jeder andere Teil der Arbeitsmappe wird Byte für Byte kopiert, und Zellen mit Formeln werden in Ruhe gelassen. Vor dem Schreiben vergleicht es jede Zelle jedes Blatts der neuen Arbeitsmappe mit dem Original: Alles andere, was sich unterscheidet, stoppt es. SHA-256 schützt jeden Schritt: Die Datei muss immer noch die Prüfsumme haben, die sie beim Lesen hatte, die temporäre Kopie daneben muss mit der neuen Arbeitsmappe übereinstimmen, bevor sie in die Datei umbenannt wird, und die Datei muss danach übereinstimmen. Das Original wird im Protokollordner aufbewahrt, bis der Benutzer das von der Festplatte zurückgelesene Ergebnis akzeptiert; *undo* stellt es wieder her, überprüft mit SHA-256. Es weigert sich zu laufen, während Excel oder LibreOffice die Datei geöffnet hat. Formulare werden nur gelesen.
@@ -67,10 +67,10 @@ numb-form verarbeitet Kundendokumente, daher sind die Designregeln streng.
 ## Konfiguration und Formate
 
 * Der Konfigurationsparser weist unbekannte Schlüssel und ungültige Werte zurück.
-* Schlüssel, die erweitern, was numb-form akzeptiert (`legacy_formats`), werden nur in der Systemdatei geehrt. Unter Unix wird diese Datei ignoriert, es sei denn, sie gehört zu root und ist nicht von einer Gruppe oder anderen beschreibbar; unter Windows befindet sie sich unter Programmdateien.
+* Schlüssel, die das erweitern, was numb-form akzeptiert (`legacy_formats`), werden nur in der Systemdatei geehrt. Unter Unix wird diese Datei ignoriert, es sei denn, sie gehört zu root und ist nicht von einer Gruppe oder anderen beschreibbar; unter Windows lebt sie unter Programmdateien.
 * Legacy-Binärformate (.doc, .xls) sind standardmäßig deaktiviert. Der .xls-Reader (Compound-Datei und BIFF8) ist numb-forms eigener, Bounds-Checks jeder Offset und Kette und wird kontinuierlich Fuzzed.
 * .doc, .pages und .numbers werden von Office-Software bereits auf dem Computer (LibreOffice, Apache OpenOffice, Apple Pages oder Numbers) mit festen Argumenten konvertiert; Dateinamen werden als Argumente übergeben, niemals als Skripttext. Das Schreiben von .pages ist experimentell und standardmäßig ausgeschaltet.
-* Vorlagen mit Makros werden abgelehnt; makrofähige Tabellenkalkulationen (.xlsm) werden nur für Zellenwerte gelesen.
+* Vorlagen mit Makros werden abgelehnt; makrofähige Tabellenkalkulationen (.xlsm) werden nur für Zellwerte gelesen.
 
 ## Netz
 
@@ -86,9 +86,9 @@ Ein Formularlauf macht keine Netzwerkverbindungen. Firmennamen, Adressen und Ver
 
 ## Lieferkette
 
-**Keine Module von Drittanbietern Go.** Die Programme verwenden nur die Go-Standardbibliothek. `go.mod` hat keine `require`-Linien, und `scripts/check-deps.sh` schlägt den Build fehl, wenn eine Abhängigkeit, `go.sum` oder `vendor/` angezeigt wird oder wenn ein Nicht-Standard-Import verwendet wird. Da es nichts zum download gibt, gibt es nichts zu halluzinieren, typosquat oder zu manipulieren.
+**Keine Go-Module von Drittanbietern.** Die Programme verwenden nur die Go-Standardbibliothek. `go.mod` hat keine `require`-Linien, und `scripts/check-deps.sh` schlägt den Build fehl, wenn eine Abhängigkeit, `go.sum` oder `vendor/` angezeigt wird oder wenn ein Nicht-Standard-Import verwendet wird. Da es nichts zum download gibt, gibt es nichts zu halluzinieren, typosquat oder zu manipulieren.
 
-**PGP und seine Ersatzstoffe.** Authentizität wird mit den Mechanismen überprüft, die jedes Ökosystem tatsächlich unterstützt. PGP wird nicht für Abhängigkeiten verwendet, da die beteiligten Ökosysteme nicht mehr darauf angewiesen sind (PyPI entfernte PGP-Signaturunterstützung im Jahr 2023). Für Releases ist PGP optional: SHA-256 Prüfsummen beweisen, dass ein Download intakt ist, aber nicht, wer es gemacht hat, und die Sigstore-Signatur beweist dies bereits; eine PGP-Signatur hilft nur dort, wo GnuPG zur Hand ist und cosign nicht. Der Release-Workflow signiert `SHA256SUMS` nur dann mit PGP, wenn der Besitzer einen Release-Schlüssel eingerichtet hat, und nur diese eine Datei: Sie enthält die SHA-256 jedes Archivs, so dass auch das Signieren jedes Archivs nichts hinzufügen würde.
+**PGP und seine Ersatzstoffe.** Authentizität wird mit den Mechanismen überprüft, die jedes Ökosystem tatsächlich unterstützt. PGP wird nicht für Abhängigkeiten verwendet, da die beteiligten Ökosysteme nicht mehr darauf angewiesen sind (PyPI entfernte PGP-Signaturunterstützung im Jahr 2023). Für Releases ist PGP optional: SHA-256 Prüfsummen beweisen, dass ein Download intakt ist, aber nicht, wer es gemacht hat, und die Sigstore-Signatur beweist dies bereits; eine PGP-Signatur hilft nur dort, wo GnuPG zur Hand ist und cosign nicht. Der Release-Workflow signiert `SHA256SUMS` nur dann mit PGP, wenn der Besitzer einen Release-Schlüssel eingerichtet hat, und nur diese eine Datei: Es enthält die SHA-256 jedes Archivs, so dass auch das Signieren jedes Archivs nichts hinzufügen würde.
 
 | Komponente | Überprüfung |
 | --- | --- |
@@ -108,7 +108,7 @@ Ein Formularlauf macht keine Netzwerkverbindungen. Firmennamen, Adressen und Ver
 * SLSA Build Provenienzbescheinigungen für jedes Archiv und Binär (`gh attestation verify`);
 * ein Containerbild auf ghcr.io, signiert mit cosign und bescheinigt.
 
-[docs/install.md](install.md) zeigt, wie man jeden von ihnen überprüft. Seine Installationsbefehle nennen eine stabile Version und tragen die SHA-256-Prüfsummen dieser Version, die aus `SHA256SUMS` entnommen wurden, nachdem seine Sigstore-Signatur geprüft wurde (`.github/workflows/install-docs.yml`), so dass eine auf dem Download-Server ersetzte Datei die Prüfung nicht besteht.
+[docs/install.md](install.md) zeigt, wie man jeden von ihnen überprüft. Seine Installationsbefehle nennen eine stabile Version und tragen die SHA-256-Prüfsummen dieser Version, die aus `SHA256SUMS` entnommen wurden, nachdem seine Sigstore-Signatur überprüft wurde (`.github/workflows/install-docs.yml`), so dass eine auf dem Download-Server ersetzte Datei die Prüfung nicht besteht.
 
 ## Pipeline für Sicherheitstests
 
@@ -121,7 +121,7 @@ Jede Pull-Anfrage, jeder Push zu `main` oder einem Agentenzweig und ein nächtli
 | Bekannte Sicherheitslücken im Code und in eingebauten Binärdateien für jedes Ziel-Betriebssystem | govulncheck |
 | Security linting, gemeldet zum Code-Scannen | Gosec |
 | Semantische Analyse von Go und der Workflows | CodeQL (`security-extended`, `security-and-quality`) |
-| Fuzzing jedes Template-Füllers und Scanners (docx, odt, rtf), jedes Tabellenkalkulationslesers (xlsx, ods, csv, legacy xls), des Konfigurationsparsers, des numb-commit-Requestreaders, des Namensmatchers und des Ortsmatchers | Gehen Sie natives Fuzzing, 2 Minuten pro Ziel bei jedem Pull Request und Push, 10 nächtlich |
+| Fuzzing jedes Template-Füllers und Scanners (docx, odt, rtf), jedes Tabellenkalkulationslesers (xlsx, ods, csv, legacy xls), des Konfigurationsparsers, des numb-commit-Requestreaders, des Namensmatchers und des Ortsmatchers | Go native fuzzing, 2 Minuten pro Ziel bei jeder Pull Request und Push, 10 nächtlich |
 | Vorlagen und Tabellenkalkulationen, geschrieben von real LibreOffice (odt, fodt, rtf, docx, doc, xls, ods, fods) | Formate Workflow |
 | Workflow-Sicherheit (Injection, Anmeldeinformationen, Berechtigungen, Pins) | Zizmor, pedantisch |
 | Kundendateien oder Anmeldeinformationen aus Versehen | Historienscan |

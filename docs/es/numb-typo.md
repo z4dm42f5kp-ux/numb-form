@@ -24,15 +24,15 @@ Sólo las partes después de una coma (y después de ` - `) que parecen una ciud
 
 * **Cut off**: la última parte de una célula, cuando es el comienzo de un lugar conocido: `Ciudad de Me` se convierte en `Ciudad de México`, `Nairob` se convierte en `Nairobi`.
 * **Typo**: una parte que está a una o dos letras de exactamente un lugar conocido: `Colomiba` se convierte en `Colombia`, `Medelin` se convierte en `Medellín`, `Duabi` se convierte en `Dubái`. Partes de menos de cinco letras nunca se corrige; una carta extra se corrige sólo de siete letras, dos errores sólo de nueve, y la primera letra debe coincidir.
-* Cuando caben varios lugares (`Santa` podría ser Santa Cruz, Santa Marta, ...), numb-typo pregunta cuál, o usted lo deja.
+* Cuando caben varios lugares (`Santa` podría ser Santa Cruz, Santa Marta, ...), numb-typo pregunta cuál, o lo dejas.
 
-Las capitales se guardan como escrito: `GUAYAQIL` se convierte en `GUAYAQUIL`.
+Las capitales se guardan como escritas: `GUAYAQIL` se convierte en `GUAYAQUIL`.
 
 Lo que nunca se cambia:
 
 * el nombre de la compañía, antes de la primera coma;
 * formularios legales (`S.A.`, `Ltda`, `LLC`), números y palabras que no son lugares;
-* un lugar que ya está a la derecha; los acentos perdidos (`Bogota`) quedan como escrito;
+* un lugar que ya está derecho; los acentos perdidos (`Bogota`) quedan escritos;
 * los nombres de las empresas que ya tienen una carpeta: renombrarlas los separaría de su carpeta y forma, por lo que sólo se enumeran en el registro.
 
 La lista de lugares abarca los países en español, inglés, portugués, francés y alemán, y las principales ciudades de América Latina, África, el Golfo, Europa y América del Norte.
@@ -54,10 +54,10 @@ Sólo las células de la columna de nombre de empresa cambian, con los mismos ch
 ## OPTIONS
 
 `-root dir`
-: Use *dir* como la carpeta de trabajo en lugar de detectarla.
+: Utilice *dir* como la carpeta de trabajo en lugar de detectarla.
 
 `-timeout duration`
-: Parar con seguridad después de *duración*, por ejemplo `30m`.
+: Deténgase con seguridad después de *duración*, por ejemplo `30m`.
 
 `-f file`
 : Lea *file* después de los archivos de configuración del sistema y del usuario.
@@ -75,11 +75,11 @@ Sólo las células de la columna de nombre de empresa cambian, con los mismos ch
 
 ## EXIT STATUS
 
-0 en el éxito o cuando no hay nada que corregir, 1 en un error, 2 en un error de uso, 3 cuando se detuvo con Ctrl+C, cerrando la ventana o por el usuario.
+0 en el éxito o cuando no hay nada que corregir, 1 en un error, 2 en un error de uso, 3 cuando se detiene con Ctrl+C, cerrando la ventana o por el usuario.
 
 ## EXAMPLES
 
-Corregir los nombres, luego llenar los formularios y las fechas.
+Corregir los nombres, luego rellenar los formularios y las fechas.
 
 **Windows** (10, 11), en PowerShell, dentro de la carpeta de trabajo:
 

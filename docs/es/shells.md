@@ -8,7 +8,7 @@ Este capítulo explica las ventanas en las que escribe comandos para numb-form, 
 
 Después de leer este capítulo, usted sabrá:
 
-* Que ventana es la siguiente: Windows PowerShell, PowerShell 7, Command Prompt, Windows Terminal, y los terminales de macOS y Linux.
+* Que ventana es la siguiente: Windows PowerShell, PowerShell 7, Command Prompt, Terminal de Windows, y los terminales de macOS y Linux.
 * Cómo abrir cada uno de ellos dentro de una carpeta.
 * Cómo pegar un comando, y por qué pegar difiere entre ellos.
 * Cómo decir que un comando terminó, y si funcionó.
@@ -31,10 +31,10 @@ Después de leer este capítulo, usted sabrá:
 | --- | --- | --- |
 | Una ventana azul, rápido `PS C:\Users\you>` | Windows PowerShell 5.1, parte de Windows 10 y 11 | **Start** menu, type `PowerShell`, choose **Windows PowerShell**. In a folder: type `powershell` in the address bar of File Explorer and press **Enter** |
 | Una ventana negra, rápida `PS C:\Users\you>`, título *PowerShell 7* | PowerShell 7 (`pwsh`), instalado por separado | Menú **Start**, tipo `pwsh` |
-| Una ventana negra, rápida `C:\Users\you>` sin `PS` | Command Prompt (`cmd.exe`) | **Start** menu, tipo `cmd`. En una carpeta: escriba `cmd` en la barra de direcciones |
-| Una ventana con pestañas en la parte superior | Terminal de Windows, que ejecuta cualquiera de los shells arriba | **Start** menu, tipo `Terminal`. En una carpeta (Windows 11): haga clic con el botón derecho en el espacio vacío en File Explorer y seleccione **Open en Terminal** |
+| Una ventana negra, rápida `C:\Users\you>` sin `PS` | Command Prompt (`cmd.exe`) | Menú **Start**, tipo `cmd`. En una carpeta: escriba `cmd` en la barra de direcciones |
+| Una ventana con pestañas en la parte superior | Terminal de Windows, que ejecuta cualquiera de los shells arriba | Menú **Start**, tipo `Terminal`. En una carpeta (Windows 11): haga clic con el botón derecho en el espacio vacío en File Explorer y seleccione **Open en Terminal** |
 | macOS, finalización rápida en `%` | `zsh` en Terminal | **Finder**, **Applications**, **Utilities**, **Terminal**. En una carpeta: haga clic con el botón derecho en la carpeta, **Services**, **New Terminal at Folder** |
-| Linux o BSD, finalización rápida en `$` | generalmente `bash` o `sh` | depende del escritorio, a menudo **Ctrl+Alt+T** |
+| Linux o BSD, final rápido en `$` | generalmente `bash` o `sh` | depende del escritorio, a menudo **Ctrl+Alt+T** |
 
 La guía utiliza Windows PowerShell 5.1, porque cada ordenador Windows 10 y 11 lo tiene. Cada comando numb-form funciona en todas estas conchas. Sólo los comandos unidos de la instalación difieren (ver comandos [Joining](#joining-commands)).
 
@@ -48,7 +48,7 @@ Muestra `5` en la columna *Major* para Windows PowerShell y `7` para PowerShell 
 
 ## Pasando un comando
 
-![Cómo pegar en cada terminal: haga clic con el botón derecho en Windows PowerShell y Command Prompt, Ctrl+V en Windows Terminal, Cmd+V en macOS, Ctrl+Shift+V en Linux, luego pulse Enter una vez y espere el prompt](../diagrams/paste.svg)
+![Cómo pegar en cada terminal: haga clic con el botón derecho en Windows PowerShell y Command Prompt, Ctrl+V en Windows Terminal, Cmd+V en macOS, Ctrl+Shift+V en Linux, luego pulse Enter once y espere el prompt](../diagrams/paste.svg)
 
 Copy a command from the documentation with the copy icon at the right edge of the grey box, or select the whole line and press **Ctrl+C**. Then paste it into the terminal:
 
@@ -102,8 +102,8 @@ Cartas como `ü`, `ß`, `é` o `ł` en caminos y nombres funcionan en cada conch
 
 ## Programas bloqueados por la empresa
 
-Los comandos pegados no son scripts, por lo que la política de ejecución PowerShell* no los bloquea. Una empresa todavía puede bloquear programas en las carpetas del usuario con AppLocker o reglas similares. A continuación, iniciar `numb-form` impresiona `This program is blocked by group policy` o un mensaje similar. Pregunte al departamento de TI para permitir `%LOCALAPPDATA%\Programs\numb-form\numb-form.exe`, o para instalar numb-form en una carpeta permitida. Una descarga bloqueada se describe en [En una red de empresa](install.md#in-a-company-network).
+Los comandos pegados no son scripts, por lo que la política de ejecución PowerShell* no los bloquea. Una empresa todavía puede bloquear programas en las carpetas del usuario con AppLocker o reglas similares. A continuación, iniciar `numb-form` impresiona `This program is blocked by group policy` o un mensaje similar. Pida al departamento de TI que permita `%LOCALAPPDATA%\Programs\numb-form\numb-form.exe`, o que instale numb-form en una carpeta permitida. Una descarga bloqueada se describe en [En una red de empresa](install.md#in-a-company-network).
 
 ## SEE ALSO
 
-[el guía paso a paso](guide.md), [installing](install.md), [el manual de referencia](usage.md)
+[the step-by-step guide](guide.md), [installing](install.md), [the reference manual](usage.md)

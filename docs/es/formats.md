@@ -2,7 +2,7 @@
 
 > Traducción automática (Argos Translate) del [original en inglés](../formats.md). La versión en inglés es la que vale.
 
-numb-form funciona igual con cada suite de oficina. Edita los formatos abiertos comunes y utiliza el software de oficina ya en el ordenador sólo para formatos que no puede editar con seguridad.
+numb-form funciona igual con cada suite de oficina. Edita los formatos abiertos comunes y utiliza el software de oficina ya en el ordenador sólo para formatos que no puede editar de forma segura.
 
 ## Plantillas
 
@@ -17,7 +17,7 @@ numb-form funciona igual con cada suite de oficina. Edita los formatos abiertos 
 
 "Directly" significa que el archivo nunca es re-salvado por otro programa: los valores se insertan en el propio texto de la etiqueta, y todo lo demás permanece byte for byte as it was. El resultado es leído y revisado después de cada llenado.
 
-Cuando la carpeta de trabajo sostiene la plantilla en varios formatos, la primera en la tabla gana.
+Cuando la carpeta de trabajo contiene la plantilla en varios formatos, la primera en la tabla gana.
 
 ## Hojas de cálculo
 
@@ -35,14 +35,14 @@ La hoja de cálculo sólo es leída, nunca escrita.
 
 `.doc`, `.pages` y `.numbers` se convierten con software ya en el equipo:
 
-* LibreOffice o Apache OpenOffice, en cada sistema. numb-form busca los lugares de instalación habituales; establece `soffice = <path>` si es en otro lugar.
+* LibreOffice o Apache OpenOffice, en cada sistema. numb-form busca los lugares de instalación habituales; establece `soffice = <path>` si está en otro lugar.
 * En macOS, Apple Pages y Numbers, cuando se instala (`pages_converter` y `numbers_converter`, `auto` predeterminado).
 
 La conversión se ejecuta en una carpeta temporal privada con un perfil de oficina desechable, y todo se elimina después. Nada se descarga.
 
 ### Apple Pages
 
-Los archivos Pages usan un formato indocumentado. numb-form por lo tanto lee una plantilla `.pages` convirtiéndola en formato Word, llena eso y guarda los formularios llenos como `.docx`, que Pages abre. Revise el diseño de la primera forma llena.
+Los archivos Pages usan un formato indocumentado. numb-form por lo tanto lee una plantilla `.pages` convirtiéndola en formato Word, llena eso y guarda los formularios rellenados como `.docx`, que Pages abre. Compruebe el diseño de la primera forma llena.
 
 En macOS con Pages instalado, `pages_write = yes` ahorra las formas llenas como `.pages` a través de Pages en sí. Este es **experimental**: se prueba, pero se apaga por defecto, y cada archivo se convierte de nuevo y se verifica después de guardar. Si no necesita archivos `.pages`, déjelo apagado.
 
@@ -54,7 +54,7 @@ Los formatos binarios de Legacy están deshabilitados por defecto. Un administra
 legacy_formats = yes
 ```
 
-Corres que usan un formato legado siempre están completamente fuera de línea. El lector `.xls` es el propio numb-form y es probado continuamente.
+Corres que usan un formato legado siempre están completamente fuera de línea. El lector `.xls` es el propio de numb-form y es probado continuamente.
 
 ## Suites de oficina
 

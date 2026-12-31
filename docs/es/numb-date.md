@@ -18,8 +18,8 @@ numb-date se inicia como numb-form, dentro de la carpeta de trabajo (o un nivel 
 
 1. The company column is found by `header`, then by common names (`Customer Name`, `Customer`, `Company Name`, `Kunde`, `Cliente` and others, ignoring case); the date column in the same header row by `Report created AB`, `Report created`, `Report date`, `Created` and similar names, or any heading that mentions a report and its creation or date.
 2. Las filas cuya celda contiene un dígito se saltan: ya tienen una fecha.
-3. Para las otras filas, la carpeta de la compañía se encuentra como numb-form la encuentra (cerca de los partidos se preguntan, o se toman con `-y`). Los formularios `.docx`, `.odt`, `.fodt` o `.rtf` en la carpeta (y un nivel debajo) se leen, el formulario de evaluación del riesgo primero: el *Date of the evaluation* de la sección A, o, en los formularios establecidos de manera diferente, la fecha escrita después de una etiqueta de fecha. Se entienden fechas como `16/10/2026`, `16.10.2026`, `2026-10-16` y `16 October 2026`. numb-date nunca pide una cita. Una empresa sin una carpeta, sin un formulario o sin una fecha en su forma se salta con la razón, por ejemplo `skipped: no form in the folder Foo GmbH`, y aparece nuevamente antes de las fechas, para que pueda llenarla a mano.
-4. Las fechas se enumeran, numeradas, con el formulario de cada uno vino de. Los aceptas, editas uno o no escribes nada. Se escriben como `DD-MM-YYYY`, se lee de nuevo del disco y se muestra; se aceptan o deshacer la escritura.
+3. Para las otras filas, la carpeta de la compañía se encuentra como numb-form la encuentra (cerca de los partidos se preguntan, o se toman con `-y`). Los formularios `.docx`, `.odt`, `.fodt` o `.rtf` en la carpeta (y un nivel debajo) se leen, el formulario de evaluación del riesgo primero: el *Date of the evaluation* de la sección A, o, en los formularios establecidos de manera diferente, la fecha escrita después de una etiqueta de fecha. Se entienden fechas como `16/10/2026`, `16.10.2026`, `2026-10-16` y `16 October 2026`. numb-date nunca pide una cita. Una empresa sin carpeta, sin formulario o sin fecha en su forma se salta con la razón, por ejemplo `skipped: no form in the folder Foo GmbH`, y aparece nuevamente antes de las fechas, para que pueda llenarla a mano.
+4. Las fechas se enumeran, numeradas, con el formulario de cada uno vino de. Los aceptas, editas uno o no escribes nada. Están escritas como `DD-MM-YYYY`, leídas de nuevo del disco y mostradas; las aceptas o deshacer la escritura.
 
 Las formas sólo se leen.
 
@@ -27,9 +27,9 @@ Las formas sólo se leen.
 
 Sólo las células listadas cambian. Mantienen su propio estilo celular y no tienen nuevo formato; cada otra parte del libro de trabajo es copiado byte para byte, y las células con fórmulas se quedan solas. Antes de escribir, cada celda de cada hoja del nuevo libro de trabajo se compara con el original: cualquier otra cosa que difiere detiene numb-date. SHA-256 guarda cada paso: el archivo todavía debe tener la suma de comprobación que tenía cuando se leía, la copia temporal al lado debe coincidir antes de que reemplace el archivo, y el archivo debe coincidir después. El original se guarda en la carpeta de registro hasta que usted acepta; *undo* lo pone de nuevo exactamente.
 
-| numb-date pide | ¿Qué haces? |
+| numb-date pide | Qué haces |
 | --- | --- |
-| `Is the folder "…" this company's folder? (...) [y/N]` | `y` si es la misma empresa, de lo contrario Enter |
+| `Is the folder "…" this company's folder? (...) [y/N]` | `y` si es la misma empresa, de lo contrario introduzca |
 | `Write these … date(s)? Nothing else in the spreadsheet changes. [a]ccept, [e]dit a date, [r]eject:` | `a` los escribe; `e` cambia una fecha; `r` no escribe nada |
 | `Number to change (1-…, Enter to go back):` | El número de la fecha en la lista |
 | `New date for … (DD-MM-YYYY, Enter = keep …, '-' = leave it out):` | Escriba la fecha, Ingrese para mantenerla, o `-` para salir de esa empresa |
@@ -41,10 +41,10 @@ Sólo las células listadas cambian. Mantienen su propio estilo celular y no tie
 : Tome una carpeta con un nombre similar como la carpeta de la empresa sin preguntar.
 
 `-root dir`
-: Use *dir* como la carpeta de trabajo en lugar de detectarla.
+: Utilice *dir* como la carpeta de trabajo en lugar de detectarla.
 
 `-timeout duration`
-: Parar con seguridad después de *duración*, por ejemplo `30m`.
+: Deténgase con seguridad después de *duración*, por ejemplo `30m`.
 
 `-f file`
 : Lea *file* después de los archivos de configuración del sistema y del usuario.

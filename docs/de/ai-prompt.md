@@ -29,7 +29,7 @@ Die Aufforderung sagt dem Assistenten:
 * wie man jedes Feld schreibt: die Rechtsform, wie der Name es schreibt (`GmbH`, `S.A.`, `Ltda.`), die Adresse auf einer Zeile, die Vertreter als `Full Name (Role 1, Role 2)` mit jeder Rolle in Englisch (`General Director`, niemals `Director General`) und keine Erklärung, warum eine Person es hält,
 * ein Feld mit `Caution: This field might differ from internal sources or be inaccurate due to insufficient information online` zu beenden, wenn keine offizielle Quelle es bestätigt,
 * den Standardtext von numb-form zu schreiben, wenn nichts gefunden wird,
-* Klartext ohne Em Dashes, En Dashes oder Semikolons zu schreiben.
+* Klartext ohne Em Dashes, en Dashes oder Semikolons zu schreiben.
 
 Eine Zeile mit `Caution:` benötigt eine Überprüfung mit internen Quellen, bevor Sie sie verwenden.
 

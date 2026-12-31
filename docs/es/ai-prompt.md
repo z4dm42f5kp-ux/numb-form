@@ -4,7 +4,7 @@
 
 numb-form no hace ninguna búsqueda en línea. Le pide la forma legal, la dirección y los representantes. Para encontrarlos, dale a un asistente de inteligencia artificial con la búsqueda web este aviso y el nombre de la empresa. Comprueba la respuesta contra tus fuentes internas antes de escribirla en numb-form.
 
-El aviso es el archivo [ai-prompt.txt](../ai-prompt.txt). Es texto claro y no es parte de los programas.
+El prompt es el archivo [ai-prompt.txt](../ai-prompt.txt). Es texto claro y no es parte de los programas.
 
 ## Usarlo
 
@@ -28,8 +28,8 @@ El aviso dice al asistente:
 * que fuentes para confiar, en orden: registros oficiales, los propios avisos legales de la empresa, el índice LEI, luego sitios de información de negocios y noticias, con los registros que funcionan para cada país,
 * cómo escribir cada campo: la forma legal como el nombre lo escribe (`GmbH`, `S.A.`, `Ltda.`), la dirección en una línea, los representantes como `Full Name (Role 1, Role 2)` con cada papel en inglés (`General Director`, nunca `Director General`) y ninguna explicación de por qué una persona lo sostiene,
 * para terminar un campo con `Caution: This field might differ from internal sources or be inaccurate due to insufficient information online` cuando ninguna fuente oficial lo confirma,
-* para escribir el texto estándar de numb-form cuando no se encuentra nada,
-* escribir texto plano sin em dashes, en dashes o semilons.
+* escribir el texto estándar de numb-form cuando no se encuentra nada,
+* escribir texto plano sin em dashes, en dashes o ymicolons.
 
 Una línea con `Caution:` necesita un cheque contra fuentes internas antes de utilizarla.
 

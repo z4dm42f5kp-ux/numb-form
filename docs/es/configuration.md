@@ -8,7 +8,7 @@
 
 ## DESCRIPTION
 
-numb-form funciona sin un archivo de configuración; los defectos a continuación son el comportamiento documentado. Los archivos se leen en este orden, cada uno que anula el anterior:
+numb-form funciona sin un archivo de configuración; los defectos a continuación son el comportamiento documentado. Los archivos se leen en este orden, cada uno sobrescribe el anterior:
 
 1. El archivo del sistema, escrito por un administrador:
 
@@ -84,12 +84,12 @@ The programs that use a key are named in brackets: **form** (numb-form), **commi
 ### Cómo funciona la carrera
 
 `mode = direct` TENIDO `review` [form, commit]
-: **direct** (default): carpetas y formas se crean en la propia carpeta de trabajo. **review**: toda la carpeta de trabajo se copia por primera vez a Downloads, todo el trabajo sucede en la copia, y `numb-commit` copia las carpetas aceptadas de vuelta.
+: **direct** (default): carpetas y formas se crean en la propia carpeta de trabajo. **review**: toda la carpeta de trabajo se copia por primera vez a Downloads, todo el trabajo ocurre en la copia, y `numb-commit` copia las carpetas aceptadas de vuelta.
 
 `fuzzy_threshold = 0.85` [form, date]
-: Cómo similar debe ser un nombre de carpeta para ser ofrecido como un partido (0.5-1).
+: Qué similar debe ser un nombre de carpeta para ser ofrecido como un partido (0.5-1).
 
-`unicode = basic` TENIDO `full` [form, date]
+`unicode = basic` ← `full` [form, date]
 : Cómo se comparan los nombres de las empresas y carpetas. **basic** (default): caso, espaciamiento, puntuación y los acentos de los idiomas de Europa occidental y central (`é`, `ç`, `ł`, `ü` como `u` o `ue`) son ignorados. **full**: también los acentos y formas especiales de cada otro alfabeto, por ejemplo `ș`, `ğ`, `ǎ` griego `ά`, ligaduras como `ﬁ` y letras de ancho completo como `Ａ`. La tabla extra se lee sólo cuando se establece **full**, por lo que el valor predeterminado no añade trabajo.
 
 `timeout = none` [form, commit, date]
@@ -102,10 +102,10 @@ The programs that use a key are named in brackets: **form** (numb-form), **commi
 : Modo de revisión: carpeta para la copia; vacío significa su carpeta Downloads.
 
 `log_dir =` [form, date]
-: Carpeta para troncos; vacía significa la carpeta de estado por usuario (`%LOCALAPPDATA%\numb-form\runs`, `~/Library/Logs/numb-form` o `~/.local/state/numb-form/runs`). Los registros de revisión se quedan con la copia en Downloads.
+: Carpeta para registros; vacía significa la carpeta de estado por usuario (`%LOCALAPPDATA%\numb-form\runs`, `~/Library/Logs/numb-form` o `~/.local/state/numb-form/runs`). Los registros de revisión se quedan con la copia en Downloads.
 
 `commit_from =` [commit]
-: La copia de trabajo que numb-commit compromete, por ejemplo `C:\Users\you\Downloads\14. GWG`; véase [numb-commit.md](numb-commit.md). Vacío: pregunta numb-commit.
+: La copia de trabajo que numb-commit compromete, por ejemplo `C:\Users\you\Downloads\14. GWG`; vea [numb-commit.md](numb-commit.md). Vacío: pregunta numb-commit.
 
 `commit_to =` [commit]
 : La carpeta de trabajo real que numb-commit copia la copia de trabajo en, por ejemplo `F:\14. GWG`. Vacío: pregunta numb-commit.
