@@ -16,6 +16,19 @@ Deutsch: [docs/de/README.md](docs/de/README.md)
 **New here? Read the [step-by-step guide](docs/guide.md).**
 It needs no technical knowledge.
 
+![How to use numb-form: four programs, used from left to right in PowerShell opened in the GWG folder. Once, before the first time: install numb-form and save your name and the language of the questions. 1, numb-typo, optional, first: fixes misspelt places at the end of company names in the Excel list; you see each fix and choose all, one by one, or none. 2, numb-form, every time: makes one folder and one filled form for each new company; you type the address and representatives, then accept, edit or reject the form. 3, numb-date, after numb-form: writes the date of each new form into the Report created column; you accept or reject. 4, numb-commit, only if you worked on a copy: copies the new folders and dates back to the real GWG folder after checking them. Every program asks before it keeps a change, and Ctrl+C stops at any time](docs/diagrams/how-to-use.svg)
+
+The four programs, in the order you use them:
+
+1. **numb-typo** (optional) corrects misspelt places in the company
+   names of the Excel list.
+2. **numb-form** makes one folder and one filled form for each new
+   company.
+   You type the address and the representatives and accept each form.
+3. **numb-date** writes the date of each new form into the Excel list.
+4. **numb-commit** copies the result into the real working folder, if
+   you worked on a copy.
+
 * Install: [docs/install.md](docs/install.md), also behind a company
   proxy or from a shared folder
 * Terminals, pasting and quoting: [docs/shells.md](docs/shells.md)
