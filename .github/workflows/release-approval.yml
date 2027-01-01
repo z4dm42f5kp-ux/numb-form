@@ -101,7 +101,7 @@ jobs:
             exit 1
             ;;
           esac
-          # The programs embed docs/es and docs/de, which the translate run
+          # The programs embed docs/es and docs/de (docs/pt is online only), which the translate run
           # of the merge commits a few minutes after it. Wait for that run
           # (at most 40 minutes) and tag its commit instead, but only when
           # it follows the tested commit directly and changes nothing but
@@ -130,8 +130,8 @@ jobs:
             if [ -n "$next_sha" ]; then
               subject=$(gh api "repos/$REPO/commits/$next_sha" --jq '.commit.message | split("\n")[0]')
               other=$(gh api "repos/$REPO/commits/$next_sha" --jq '.files[].filename' |
-                grep -cvE '^(docs/es/|docs/de/|\.github/translate/models\.sha256$)' || true)
-              if [ "$subject" = "docs: update Spanish and German translations (Argos Translate)" ] && [ "$other" = 0 ]; then
+                grep -cvE '^(docs/es/|docs/de/|docs/pt/|\.github/translate/models\.sha256$)' || true)
+              if [ "$subject" = "docs: update Spanish, German and Portuguese translations (Argos Translate)" ] && [ "$other" = 0 ]; then
                 translations="commit $next_sha (the tested commit plus its translations) is tagged"
                 sha=$next_sha
               fi

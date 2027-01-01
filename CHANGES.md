@@ -8,6 +8,14 @@ the version it will be released as
 Releases up to v1.2.1 are described on the
 [releases page](https://github.com/z4dm42f5kp-ux/numb-form/releases).
 
+## v1.8.1
+
+* The documentation is also translated to Portuguese, in `docs/pt`,
+  by the same machine translation (Argos Translate) as Spanish and
+  German. `numb-form man`, the README's language links and the
+  questions of numb-form stay in English, Spanish and German until
+  `docs/pt` exists on `main`.
+
 ## v1.8.0
 
 * numb-form asks first for the language of its questions and messages:
